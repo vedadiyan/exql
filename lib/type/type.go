@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package types provides the functions of the library type.
 package types
 
 import (
@@ -30,6 +32,9 @@ import (
 )
 
 // Basic Type Checking
+
+// typeOf returns the function type.type.
+// Returns the type of a value as a string.
 func typeOf() (string, lang.Function) {
 	name := "type"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -56,6 +61,11 @@ func typeOf() (string, lang.Function) {
 	return name, fn
 }
 
+// isNull returns the function type.isNull.
+// Checks if a value is null.
+
+// isNull returns the function type.isNull.
+// Checks if a value is null.
 func isNull() (string, lang.Function) {
 	name := "isNull"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -67,6 +77,11 @@ func isNull() (string, lang.Function) {
 	return name, fn
 }
 
+// isDefined returns the function type.isDefined.
+// Checks if a value is defined (not null).
+
+// isDefined returns the function type.isDefined.
+// Checks if a value is defined (not null).
 func isDefined() (string, lang.Function) {
 	name := "isDefined"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -78,6 +93,11 @@ func isDefined() (string, lang.Function) {
 	return name, fn
 }
 
+// isEmpty returns the function type.isEmpty.
+// Checks if a value is empty (null, empty string, empty collection, zero, false).
+
+// isEmpty returns the function type.isEmpty.
+// Checks if a value is empty (null, empty string, empty collection, zero, false).
 func isEmpty() (string, lang.Function) {
 	name := "isEmpty"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -104,6 +124,11 @@ func isEmpty() (string, lang.Function) {
 	return name, fn
 }
 
+// isNotEmpty returns the function type.isNotEmpty.
+// Checks if a value is not empty (opposite of isEmpty).
+
+// isNotEmpty returns the function type.isNotEmpty.
+// Checks if a value is not empty (opposite of isEmpty).
 func isNotEmpty() (string, lang.Function) {
 	name := "isNotEmpty"
 	_, isEmpty := isEmpty()
@@ -121,6 +146,9 @@ func isNotEmpty() (string, lang.Function) {
 }
 
 // Primitive Type Checking
+
+// isBool returns the function type.isBool.
+// Checks if a value is a boolean.
 func isBool() (string, lang.Function) {
 	name := "isBool"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -133,6 +161,11 @@ func isBool() (string, lang.Function) {
 	return name, fn
 }
 
+// isNumber returns the function type.isNumber.
+// Checks if a value is a number.
+
+// isNumber returns the function type.isNumber.
+// Checks if a value is a number.
 func isNumber() (string, lang.Function) {
 	name := "isNumber"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -145,6 +178,11 @@ func isNumber() (string, lang.Function) {
 	return name, fn
 }
 
+// isString returns the function type.isString.
+// Checks if a value is a string.
+
+// isString returns the function type.isString.
+// Checks if a value is a string.
 func isString() (string, lang.Function) {
 	name := "isString"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -157,6 +195,11 @@ func isString() (string, lang.Function) {
 	return name, fn
 }
 
+// isList returns the function type.isList.
+// Checks if a value is a list/array.
+
+// isList returns the function type.isList.
+// Checks if a value is a list/array.
 func isList() (string, lang.Function) {
 	name := "isList"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -169,6 +212,11 @@ func isList() (string, lang.Function) {
 	return name, fn
 }
 
+// isMap returns the function type.isMap.
+// Checks if a value is a map/object.
+
+// isMap returns the function type.isMap.
+// Checks if a value is a map/object.
 func isMap() (string, lang.Function) {
 	name := "isMap"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -181,6 +229,11 @@ func isMap() (string, lang.Function) {
 	return name, fn
 }
 
+// isArray returns the function type.isArray.
+// Alias for isList() - checks if value is an array.
+
+// isArray returns the function type.isArray.
+// Alias for isList() - checks if value is an array.
 func isArray() (string, lang.Function) {
 	name := "isArray"
 	_, isList := isList()
@@ -190,6 +243,11 @@ func isArray() (string, lang.Function) {
 	return name, fn
 }
 
+// isObject returns the function type.isObject.
+// Alias for isMap() - checks if value is an object.
+
+// isObject returns the function type.isObject.
+// Alias for isMap() - checks if value is an object.
 func isObject() (string, lang.Function) {
 	name := "isObject"
 	_, isMap := isMap()
@@ -200,6 +258,9 @@ func isObject() (string, lang.Function) {
 }
 
 // Number Type Checking
+
+// isInteger returns the function type.isInteger.
+// Checks if a value is an integer (whole number).
 func isInteger() (string, lang.Function) {
 	name := "isInteger"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -215,6 +276,11 @@ func isInteger() (string, lang.Function) {
 	return name, fn
 }
 
+// isFloat returns the function type.isFloat.
+// Checks if a value is a floating-point number.
+
+// isFloat returns the function type.isFloat.
+// Checks if a value is a floating-point number.
 func isFloat() (string, lang.Function) {
 	name := "isFloat"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -230,6 +296,11 @@ func isFloat() (string, lang.Function) {
 	return name, fn
 }
 
+// isPositive returns the function type.isPositive.
+// Checks if a number is positive (> 0).
+
+// isPositive returns the function type.isPositive.
+// Checks if a number is positive (> 0).
 func isPositive() (string, lang.Function) {
 	name := "isPositive"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -244,6 +315,11 @@ func isPositive() (string, lang.Function) {
 	return name, fn
 }
 
+// isNegative returns the function type.isNegative.
+// Checks if a number is negative (< 0).
+
+// isNegative returns the function type.isNegative.
+// Checks if a number is negative (< 0).
 func isNegative() (string, lang.Function) {
 	name := "isNegative"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -258,6 +334,11 @@ func isNegative() (string, lang.Function) {
 	return name, fn
 }
 
+// isZero returns the function type.isZero.
+// Checks if a number equals zero.
+
+// isZero returns the function type.isZero.
+// Checks if a number equals zero.
 func isZero() (string, lang.Function) {
 	name := "isZero"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -272,6 +353,11 @@ func isZero() (string, lang.Function) {
 	return name, fn
 }
 
+// isEven returns the function type.isEven.
+// Checks if an integer is even.
+
+// isEven returns the function type.isEven.
+// Checks if an integer is even.
 func isEven() (string, lang.Function) {
 	name := "isEven"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -289,6 +375,11 @@ func isEven() (string, lang.Function) {
 	return name, fn
 }
 
+// isOdd returns the function type.isOdd.
+// Checks if an integer is odd.
+
+// isOdd returns the function type.isOdd.
+// Checks if an integer is odd.
 func isOdd() (string, lang.Function) {
 	name := "isOdd"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -306,6 +397,11 @@ func isOdd() (string, lang.Function) {
 	return name, fn
 }
 
+// isNaN returns the function type.isNan.
+// Checks if a number is NaN (Not a Number).
+
+// isNaN returns the function type.isNan.
+// Checks if a number is NaN (Not a Number).
 func isNaN() (string, lang.Function) {
 	name := "isNan"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -320,6 +416,11 @@ func isNaN() (string, lang.Function) {
 	return name, fn
 }
 
+// isInfinite returns the function type.isInfinite.
+// Checks if a number is infinite.
+
+// isInfinite returns the function type.isInfinite.
+// Checks if a number is infinite.
 func isInfinite() (string, lang.Function) {
 	name := "isInfinite"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -334,6 +435,11 @@ func isInfinite() (string, lang.Function) {
 	return name, fn
 }
 
+// isFinite returns the function type.isFinite.
+// Checks if a number is finite (not NaN or infinite).
+
+// isFinite returns the function type.isFinite.
+// Checks if a number is finite (not NaN or infinite).
 func isFinite() (string, lang.Function) {
 	name := "isFinite"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -350,6 +456,9 @@ func isFinite() (string, lang.Function) {
 }
 
 // String Type Checking
+
+// isNumericString returns the function type.isNumericString.
+// Checks if a string represents a valid number.
 func isNumericString() (string, lang.Function) {
 	name := "isNumericString"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -369,6 +478,11 @@ func isNumericString() (string, lang.Function) {
 	return name, fn
 }
 
+// isAlpha returns the function type.isAlpha.
+// Checks if a string contains only alphabetic characters.
+
+// isAlpha returns the function type.isAlpha.
+// Checks if a string contains only alphabetic characters.
 func isAlpha() (string, lang.Function) {
 	name := "isAlpha"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -392,6 +506,11 @@ func isAlpha() (string, lang.Function) {
 	return name, fn
 }
 
+// isAlphaNumeric returns the function type.isAlphanumeric.
+// Checks if a string contains only alphanumeric characters.
+
+// isAlphaNumeric returns the function type.isAlphanumeric.
+// Checks if a string contains only alphanumeric characters.
 func isAlphaNumeric() (string, lang.Function) {
 	name := "isAlphanumeric"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -415,6 +534,11 @@ func isAlphaNumeric() (string, lang.Function) {
 	return name, fn
 }
 
+// isDigit returns the function type.isDigit.
+// Checks if a string contains only digit characters.
+
+// isDigit returns the function type.isDigit.
+// Checks if a string contains only digit characters.
 func isDigit() (string, lang.Function) {
 	name := "isDigit"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -438,6 +562,11 @@ func isDigit() (string, lang.Function) {
 	return name, fn
 }
 
+// isLower returns the function type.isLower.
+// Checks if a string is in lowercase and contains letters.
+
+// isLower returns the function type.isLower.
+// Checks if a string is in lowercase and contains letters.
 func isLower() (string, lang.Function) {
 	name := "isLower"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -456,6 +585,11 @@ func isLower() (string, lang.Function) {
 	return name, fn
 }
 
+// isUpper returns the function type.isUpper.
+// Checks if a string is in uppercase and contains letters.
+
+// isUpper returns the function type.isUpper.
+// Checks if a string is in uppercase and contains letters.
 func isUpper() (string, lang.Function) {
 	name := "isUpper"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -474,6 +608,11 @@ func isUpper() (string, lang.Function) {
 	return name, fn
 }
 
+// isWhitespace returns the function type.isWhitespace.
+// Checks if a string contains only whitespace characters.
+
+// isWhitespace returns the function type.isWhitespace.
+// Checks if a string contains only whitespace characters.
 func isWhitespace() (string, lang.Function) {
 	name := "isWhitespace"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -498,6 +637,9 @@ func isWhitespace() (string, lang.Function) {
 }
 
 // Format Validation
+
+// isEmail returns the function type.isEmail.
+// Validates if a string is a properly formatted email address.
 func isEmail() (string, lang.Function) {
 	name := "isEmail"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -519,6 +661,11 @@ func isEmail() (string, lang.Function) {
 	return name, fn
 }
 
+// isURL returns the function type.isUrl.
+// Validates if a string is a properly formatted URL.
+
+// isURL returns the function type.isUrl.
+// Validates if a string is a properly formatted URL.
 func isURL() (string, lang.Function) {
 	name := "isUrl"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -540,6 +687,11 @@ func isURL() (string, lang.Function) {
 	return name, fn
 }
 
+// isIPAddress returns the function type.isIpAddress.
+// Validates if a string is a valid IP address (IPv4 or IPv6).
+
+// isIPAddress returns the function type.isIpAddress.
+// Validates if a string is a valid IP address (IPv4 or IPv6).
 func isIPAddress() (string, lang.Function) {
 	name := "isIpAddress"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -569,6 +721,11 @@ func isIPAddress() (string, lang.Function) {
 	return name, fn
 }
 
+// isUUID returns the function type.isUUID.
+// Validates if a string is a properly formatted UUID.
+
+// isUUID returns the function type.isUUID.
+// Validates if a string is a properly formatted UUID.
 func isUUID() (string, lang.Function) {
 	name := "isUUID"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -590,6 +747,11 @@ func isUUID() (string, lang.Function) {
 	return name, fn
 }
 
+// isJSON returns the function type.isJSON.
+// Validates if a string is valid JSON.
+
+// isJSON returns the function type.isJSON.
+// Validates if a string is valid JSON.
 func isJSON() (string, lang.Function) {
 	name := "isJSON"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -612,6 +774,11 @@ func isJSON() (string, lang.Function) {
 	return name, fn
 }
 
+// isBase64 returns the function type.isBase64.
+// Validates if a string is properly formatted Base64.
+
+// isBase64 returns the function type.isBase64.
+// Validates if a string is properly formatted Base64.
 func isBase64() (string, lang.Function) {
 	name := "isBase64"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -633,6 +800,11 @@ func isBase64() (string, lang.Function) {
 	return name, fn
 }
 
+// isHex returns the function type.isHex.
+// Validates if a string contains only hexadecimal characters.
+
+// isHex returns the function type.isHex.
+// Validates if a string contains only hexadecimal characters.
 func isHex() (string, lang.Function) {
 	name := "isHex"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -658,6 +830,9 @@ func isHex() (string, lang.Function) {
 }
 
 // Collection Type Checking
+
+// hasLength returns the function type.hasLength.
+// Checks if a value has a length property (string, list, or map).
 func hasLength() (string, lang.Function) {
 	name := "hasLength"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -675,6 +850,9 @@ func hasLength() (string, lang.Function) {
 }
 
 // Range Checking
+
+// isInRange returns the function type.isInRange.
+// Checks if a number falls within a specified range (inclusive).
 func isInRange() (string, lang.Function) {
 	name := "isInRange"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -701,6 +879,11 @@ func isInRange() (string, lang.Function) {
 	return name, fn
 }
 
+// isLengthInRange returns the function type.isLengthInRange.
+// Checks if the length of a string/list/map falls within a range.
+
+// isLengthInRange returns the function type.isLengthInRange.
+// Checks if the length of a string/list/map falls within a range.
 func isLengthInRange() (string, lang.Function) {
 	name := "isLengthInRange"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -738,6 +921,9 @@ func isLengthInRange() (string, lang.Function) {
 }
 
 // Type Conversion Checking
+
+// canConvertToNumber returns the function type.canConvertToNumber.
+// Checks if a value can be converted to a number.
 func canConvertToNumber() (string, lang.Function) {
 	name := "canConvertToNumber"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -763,6 +949,11 @@ func canConvertToNumber() (string, lang.Function) {
 	return name, fn
 }
 
+// canConvertToString returns the function type.canConvertToString.
+// Checks if a value can be converted to a string.
+
+// canConvertToString returns the function type.canConvertToString.
+// Checks if a value can be converted to a string.
 func canConvertToString() (string, lang.Function) {
 	name := "canConvertToString"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -779,6 +970,11 @@ func canConvertToString() (string, lang.Function) {
 	return name, fn
 }
 
+// canConvertToBool returns the function type.canConvertToBool.
+// Checks if a value can be converted to a boolean.
+
+// canConvertToBool returns the function type.canConvertToBool.
+// Checks if a value can be converted to a boolean.
 func canConvertToBool() (string, lang.Function) {
 	name := "canConvertToBool"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -848,6 +1044,11 @@ func deepEqual(a, b lang.Value) bool {
 	return false
 }
 
+// areEqual returns the function type.areEqual.
+// Performs deep equality comparison between two values.
+
+// areEqual returns the function type.areEqual.
+// Performs deep equality comparison between two values.
 func areEqual() (string, lang.Function) {
 	name := "areEqual"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -859,6 +1060,11 @@ func areEqual() (string, lang.Function) {
 	return name, fn
 }
 
+// areStrictEqual returns the function type.areStrictEqual.
+// Performs strict equality comparison (same type and value).
+
+// areStrictEqual returns the function type.areStrictEqual.
+// Performs strict equality comparison (same type and value).
 func areStrictEqual() (string, lang.Function) {
 	name := "areStrictEqual"
 	_, toTypeOf := typeOf()
@@ -883,6 +1089,7 @@ func areStrictEqual() (string, lang.Function) {
 	return name, fn
 }
 
+// typeFunctions lists the functions of this library.
 var typeFunctions = []func() (string, lang.Function){
 	// Basic type checking
 	typeOf,
@@ -947,6 +1154,7 @@ var typeFunctions = []func() (string, lang.Function){
 	areStrictEqual,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range typeFunctions {

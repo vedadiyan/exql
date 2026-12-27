@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package util provides the functions of the library util.
 package util
 
 import (
@@ -28,6 +30,9 @@ import (
 )
 
 // Conditional Functions
+
+// conditionalIf returns the function util.if.
+// Returns a value based on a condition (ternary operator).
 func conditionalIf() (string, lang.Function) {
 	name := "if"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -53,6 +58,11 @@ func conditionalIf() (string, lang.Function) {
 	return name, fn
 }
 
+// conditionalUnless returns the function util.unless.
+// Opposite of if - returns a value when condition is false.
+
+// conditionalUnless returns the function util.unless.
+// Opposite of if - returns a value when condition is false.
 func conditionalUnless() (string, lang.Function) {
 	name := "unless"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -78,6 +88,11 @@ func conditionalUnless() (string, lang.Function) {
 	return name, fn
 }
 
+// conditionalSwitch returns the function util.switch.
+// Multi-way conditional based on value matching.
+
+// conditionalSwitch returns the function util.switch.
+// Multi-way conditional based on value matching.
 func conditionalSwitch() (string, lang.Function) {
 	name := "switch"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -104,6 +119,9 @@ func conditionalSwitch() (string, lang.Function) {
 }
 
 // Null Coalescing Functions
+
+// coalesce returns the function util.coalesce.
+// Returns the first non-null value from a list.
 func coalesce() (string, lang.Function) {
 	name := "coalesce"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -117,6 +135,11 @@ func coalesce() (string, lang.Function) {
 	return name, fn
 }
 
+// defaultValue returns the function util.default.
+// Returns a default value if the first value is null.
+
+// defaultValue returns the function util.default.
+// Returns a default value if the first value is null.
 func defaultValue() (string, lang.Function) {
 	name := "default"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -136,6 +159,11 @@ func defaultValue() (string, lang.Function) {
 	return name, fn
 }
 
+// firstNonNull returns the function util.firstNonNull.
+// Alias for coalesce() - returns first non-null value.
+
+// firstNonNull returns the function util.firstNonNull.
+// Alias for coalesce() - returns first non-null value.
 func firstNonNull() (string, lang.Function) {
 	name := "firstNonNull"
 	_, coalesceFunc := coalesce()
@@ -145,6 +173,11 @@ func firstNonNull() (string, lang.Function) {
 	return name, fn
 }
 
+// firstNonEmpty returns the function util.firstNonEmpty.
+// Returns the first non-empty value (not null and not empty string/collection).
+
+// firstNonEmpty returns the function util.firstNonEmpty.
+// Returns the first non-empty value (not null and not empty string/collection).
 func firstNonEmpty() (string, lang.Function) {
 	name := "firstNonEmpty"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -159,6 +192,9 @@ func firstNonEmpty() (string, lang.Function) {
 }
 
 // Comparison and Selection
+
+// greatest returns the function util.greatest.
+// Returns the largest value from the arguments.
 func greatest() (string, lang.Function) {
 	name := "greatest"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -181,6 +217,11 @@ func greatest() (string, lang.Function) {
 	return name, fn
 }
 
+// least returns the function util.least.
+// Returns the smallest value from the arguments.
+
+// least returns the function util.least.
+// Returns the smallest value from the arguments.
 func least() (string, lang.Function) {
 	name := "least"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -203,6 +244,11 @@ func least() (string, lang.Function) {
 	return name, fn
 }
 
+// choose returns the function util.choose.
+// Selects a value by 1-based index from options.
+
+// choose returns the function util.choose.
+// Selects a value by 1-based index from options.
 func choose() (string, lang.Function) {
 	name := "choose"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -226,6 +272,9 @@ func choose() (string, lang.Function) {
 }
 
 // Debugging and Inspection
+
+// debugPrint returns the function util.debug.
+// Prints debug information to console and returns first value.
 func debugPrint() (string, lang.Function) {
 	name := "debug"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -246,6 +295,11 @@ func debugPrint() (string, lang.Function) {
 	return name, fn
 }
 
+// inspect returns the function util.inspect.
+// Returns a detailed string description of a value's type and content.
+
+// inspect returns the function util.inspect.
+// Returns a detailed string description of a value's type and content.
 func inspect() (string, lang.Function) {
 	name := "inspect"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -258,6 +312,11 @@ func inspect() (string, lang.Function) {
 	return name, fn
 }
 
+// dump returns the function util.dump.
+// Returns detailed string descriptions of multiple values, separated by newlines.
+
+// dump returns the function util.dump.
+// Returns detailed string descriptions of multiple values, separated by newlines.
 func dump() (string, lang.Function) {
 	name := "dump"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -272,6 +331,9 @@ func dump() (string, lang.Function) {
 }
 
 // Identity and Pass-through
+
+// identity returns the function util.identity.
+// Returns the input value unchanged (identity function).
 func identity() (string, lang.Function) {
 	name := "identity"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -283,6 +345,11 @@ func identity() (string, lang.Function) {
 	return name, fn
 }
 
+// noop returns the function util.noop.
+// No-operation function that ignores all arguments.
+
+// noop returns the function util.noop.
+// No-operation function that ignores all arguments.
 func noop() (string, lang.Function) {
 	name := "noop"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -291,6 +358,11 @@ func noop() (string, lang.Function) {
 	return name, fn
 }
 
+// constant returns the function util.constant.
+// Returns the input value (alias for identity).
+
+// constant returns the function util.constant.
+// Returns the input value (alias for identity).
 func constant() (string, lang.Function) {
 	name := "constant"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -303,6 +375,9 @@ func constant() (string, lang.Function) {
 }
 
 // Error Handling
+
+// tryOr returns the function util.tryOr.
+// Returns value if not null, otherwise returns fallback.
 func tryOr() (string, lang.Function) {
 	name := "tryOr"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -322,6 +397,11 @@ func tryOr() (string, lang.Function) {
 	return name, fn
 }
 
+// safe returns the function util.safe.
+// Returns value if not null, otherwise returns null (null-safe wrapper).
+
+// safe returns the function util.safe.
+// Returns value if not null, otherwise returns null (null-safe wrapper).
 func safe() (string, lang.Function) {
 	name := "safe"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -340,6 +420,9 @@ func safe() (string, lang.Function) {
 }
 
 // Type Conversion Utilities
+
+// toString returns the function util.tostring.
+// Converts a value to its string representation.
 func toString() (string, lang.Function) {
 	name := "tostring"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -355,6 +438,11 @@ func toString() (string, lang.Function) {
 	return name, fn
 }
 
+// toNumber returns the function util.tonumber.
+// Converts a value to a number.
+
+// toNumber returns the function util.tonumber.
+// Converts a value to a number.
 func toNumber() (string, lang.Function) {
 	name := "tonumber"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -370,6 +458,11 @@ func toNumber() (string, lang.Function) {
 	return name, fn
 }
 
+// toBool returns the function util.tobool.
+// Converts a value to a boolean.
+
+// toBool returns the function util.tobool.
+// Converts a value to a boolean.
 func toBool() (string, lang.Function) {
 	name := "tobool"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -385,6 +478,11 @@ func toBool() (string, lang.Function) {
 	return name, fn
 }
 
+// toList returns the function util.tolist.
+// Converts arguments to a list.
+
+// toList returns the function util.tolist.
+// Converts arguments to a list.
 func toList() (string, lang.Function) {
 	name := "tolist"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -407,6 +505,9 @@ func toList() (string, lang.Function) {
 }
 
 // Validation Utilities
+
+// assert returns the function util.assert.
+// Throws an error if condition is false.
 func assert() (string, lang.Function) {
 	name := "assert"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -436,6 +537,11 @@ func assert() (string, lang.Function) {
 	return name, fn
 }
 
+// validate returns the function util.validate.
+// Returns value if condition is true, otherwise returns fallback.
+
+// validate returns the function util.validate.
+// Returns value if condition is true, otherwise returns fallback.
 func validate() (string, lang.Function) {
 	name := "validate"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -462,6 +568,11 @@ func validate() (string, lang.Function) {
 	return name, fn
 }
 
+// require returns the function util.require.
+// Throws an error if value is null or undefined.
+
+// require returns the function util.require.
+// Throws an error if value is null or undefined.
 func require() (string, lang.Function) {
 	name := "require"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -488,6 +599,9 @@ func require() (string, lang.Function) {
 }
 
 // Functional Utilities
+
+// apply returns the function util.apply.
+// Identity function for function application patterns.
 func apply() (string, lang.Function) {
 	name := "apply"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -499,6 +613,11 @@ func apply() (string, lang.Function) {
 	return name, fn
 }
 
+// pipe returns the function util.pipe.
+// Identity function for piping patterns.
+
+// pipe returns the function util.pipe.
+// Identity function for piping patterns.
 func pipe() (string, lang.Function) {
 	name := "pipe"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -510,6 +629,11 @@ func pipe() (string, lang.Function) {
 	return name, fn
 }
 
+// compose returns the function util.compose.
+// Identity function for composition patterns.
+
+// compose returns the function util.compose.
+// Identity function for composition patterns.
 func compose() (string, lang.Function) {
 	name := "compose"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -522,6 +646,9 @@ func compose() (string, lang.Function) {
 }
 
 // Miscellaneous Utilities
+
+// uuid_ returns the function util.uuid.
+// Generates a new UUID (Universally Unique Identifier).
 func uuid_() (string, lang.Function) {
 	name := "uuid"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -533,6 +660,11 @@ func uuid_() (string, lang.Function) {
 	return name, fn
 }
 
+// timestamp returns the function util.timestamp.
+// Returns the current Unix timestamp in seconds.
+
+// timestamp returns the function util.timestamp.
+// Returns the current Unix timestamp in seconds.
 func timestamp() (string, lang.Function) {
 	name := "timestamp"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -544,6 +676,11 @@ func timestamp() (string, lang.Function) {
 	return name, fn
 }
 
+// randomString returns the function util.randomString.
+// Generates a random alphanumeric string.
+
+// randomString returns the function util.randomString.
+// Generates a random alphanumeric string.
 func randomString() (string, lang.Function) {
 	name := "randomString"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -576,6 +713,11 @@ func randomString() (string, lang.Function) {
 	return name, fn
 }
 
+// memoize returns the function util.memoize.
+// Placeholder for memoization (currently returns input unchanged).
+
+// memoize returns the function util.memoize.
+// Placeholder for memoization (currently returns input unchanged).
 func memoize() (string, lang.Function) {
 	name := "memoize"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -587,6 +729,11 @@ func memoize() (string, lang.Function) {
 	return name, fn
 }
 
+// benchmark returns the function util.benchmark.
+// Placeholder for benchmarking (returns mock timing).
+
+// benchmark returns the function util.benchmark.
+// Placeholder for benchmarking (returns mock timing).
 func benchmark() (string, lang.Function) {
 	name := "benchmark"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -603,6 +750,7 @@ func isNull(v lang.Value) bool {
 	return v == nil
 }
 
+// isEmpty returns whether a value is null or has no content.
 func isEmpty(v lang.Value) bool {
 	if v == nil {
 		return true
@@ -620,6 +768,7 @@ func isEmpty(v lang.Value) bool {
 	}
 }
 
+// compare returns -1, 0 or 1 for the order of two values.
 func compare(a, b lang.Value) (int, error) {
 	aNum, err := lib.ToNumber(a)
 	if err != nil {
@@ -639,6 +788,7 @@ func compare(a, b lang.Value) (int, error) {
 	return 0, nil
 }
 
+// deepEqual returns whether two values are equal, including everything in them.
 func deepEqual(a, b lang.Value) bool {
 	if a == nil && b == nil {
 		return true
@@ -650,6 +800,7 @@ func deepEqual(a, b lang.Value) bool {
 	return formatValueForDebug(a) == formatValueForDebug(b)
 }
 
+// formatValueForDebug returns a value as text with its type.
 func formatValueForDebug(v lang.Value) string {
 	if v == nil {
 		return "null"
@@ -682,6 +833,7 @@ func formatValueForDebug(v lang.Value) string {
 	}
 }
 
+// formatValueForInspect returns a value as text with its type and structure.
 func formatValueForInspect(v lang.Value) string {
 	if v == nil {
 		return "null"
@@ -703,6 +855,7 @@ func formatValueForInspect(v lang.Value) string {
 	}
 }
 
+// utilityFunctions lists the functions of this library.
 var utilityFunctions = []func() (string, lang.Function){
 	conditionalIf,
 	conditionalUnless,
@@ -739,6 +892,7 @@ var utilityFunctions = []func() (string, lang.Function){
 	benchmark,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range utilityFunctions {

@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package list provides the functions of the library list.
 package list
 
 import (
@@ -26,6 +28,11 @@ import (
 	"github.com/vedadiyan/exql/lib"
 )
 
+// length returns the function list.length.
+// Returns the number of elements in a list.
+
+// length returns the function list.length.
+// Returns the number of elements in a list.
 func length() (string, lang.Function) {
 	name := "length"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -40,6 +47,11 @@ func length() (string, lang.Function) {
 	return name, fn
 }
 
+// isEmpty returns the function list.isEmpty.
+// Checks if a list contains no elements.
+
+// isEmpty returns the function list.isEmpty.
+// Checks if a list contains no elements.
 func isEmpty() (string, lang.Function) {
 	name := "isEmpty"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -54,6 +66,11 @@ func isEmpty() (string, lang.Function) {
 	return name, fn
 }
 
+// get returns the function list.get.
+// Retrieves an element at a specific index.
+
+// get returns the function list.get.
+// Retrieves an element at a specific index.
 func get() (string, lang.Function) {
 	name := "get"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -83,6 +100,11 @@ func get() (string, lang.Function) {
 	return name, fn
 }
 
+// set returns the function list.set.
+// Creates a new list with an element set at a specific index.
+
+// set returns the function list.set.
+// Creates a new list with an element set at a specific index.
 func set() (string, lang.Function) {
 	name := "set"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -113,6 +135,11 @@ func set() (string, lang.Function) {
 	return name, fn
 }
 
+// aappend returns the function list.append.
+// Creates a new list with values added to the end.
+
+// aappend returns the function list.append.
+// Creates a new list with values added to the end.
 func aappend() (string, lang.Function) {
 	name := "append"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -133,6 +160,11 @@ func aappend() (string, lang.Function) {
 	return name, fn
 }
 
+// prepend returns the function list.prepend.
+// Creates a new list with values added to the beginning.
+
+// prepend returns the function list.prepend.
+// Creates a new list with values added to the beginning.
 func prepend() (string, lang.Function) {
 	name := "prepend"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -153,6 +185,11 @@ func prepend() (string, lang.Function) {
 	return name, fn
 }
 
+// insert returns the function list.insert.
+// Creates a new list with a value inserted at a specific index.
+
+// insert returns the function list.insert.
+// Creates a new list with a value inserted at a specific index.
 func insert() (string, lang.Function) {
 	name := "insert"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -187,6 +224,11 @@ func insert() (string, lang.Function) {
 	return name, fn
 }
 
+// remove returns the function list.remove.
+// Creates a new list with an element removed at a specific index.
+
+// remove returns the function list.remove.
+// Creates a new list with an element removed at a specific index.
 func remove() (string, lang.Function) {
 	name := "remove"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -216,6 +258,11 @@ func remove() (string, lang.Function) {
 	return name, fn
 }
 
+// concat returns the function list.concat.
+// Combines multiple lists into one.
+
+// concat returns the function list.concat.
+// Combines multiple lists into one.
 func concat() (string, lang.Function) {
 	name := "concat"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -232,6 +279,11 @@ func concat() (string, lang.Function) {
 	return name, fn
 }
 
+// first returns the function list.first.
+// Gets the first element of a list.
+
+// first returns the function list.first.
+// Gets the first element of a list.
 func first() (string, lang.Function) {
 	name := "first"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -253,6 +305,11 @@ func first() (string, lang.Function) {
 	return name, fn
 }
 
+// last returns the function list.last.
+// Gets the last element of a list.
+
+// last returns the function list.last.
+// Gets the last element of a list.
 func last() (string, lang.Function) {
 	name := "last"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -274,6 +331,11 @@ func last() (string, lang.Function) {
 	return name, fn
 }
 
+// head returns the function list.head.
+// Alias for first() - gets the first element.
+
+// head returns the function list.head.
+// Alias for first() - gets the first element.
 func head() (string, lang.Function) {
 	name := "head"
 	_, First := first()
@@ -283,6 +345,11 @@ func head() (string, lang.Function) {
 	return name, fn
 }
 
+// tail returns the function list.tail.
+// Gets all elements except the first.
+
+// tail returns the function list.tail.
+// Gets all elements except the first.
 func tail() (string, lang.Function) {
 	name := "tail"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -303,6 +370,11 @@ func tail() (string, lang.Function) {
 	return name, fn
 }
 
+// rest returns the function list.rest.
+// Alias for tail() - gets all elements except the first.
+
+// rest returns the function list.rest.
+// Alias for tail() - gets all elements except the first.
 func rest() (string, lang.Function) {
 	name := "rest"
 	_, Tail := tail()
@@ -312,6 +384,11 @@ func rest() (string, lang.Function) {
 	return name, fn
 }
 
+// iinit returns the function list.init.
+// Gets all elements except the last.
+
+// iinit returns the function list.init.
+// Gets all elements except the last.
 func iinit() (string, lang.Function) {
 	name := "init"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -332,6 +409,11 @@ func iinit() (string, lang.Function) {
 	return name, fn
 }
 
+// slice returns the function list.slice.
+// Extracts a section of a list.
+
+// slice returns the function list.slice.
+// Extracts a section of a list.
 func slice() (string, lang.Function) {
 	name := "slice"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -377,6 +459,11 @@ func slice() (string, lang.Function) {
 	return name, fn
 }
 
+// take returns the function list.take.
+// Gets the first N elements.
+
+// take returns the function list.take.
+// Gets the first N elements.
 func take() (string, lang.Function) {
 	name := "take"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -410,6 +497,11 @@ func take() (string, lang.Function) {
 	return name, fn
 }
 
+// drop returns the function list.drop.
+// Gets all elements except the first N.
+
+// drop returns the function list.drop.
+// Gets all elements except the first N.
 func drop() (string, lang.Function) {
 	name := "drop"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -443,6 +535,11 @@ func drop() (string, lang.Function) {
 	return name, fn
 }
 
+// reverse returns the function list.reverse.
+// Creates a new list with elements in reverse order.
+
+// reverse returns the function list.reverse.
+// Creates a new list with elements in reverse order.
 func reverse() (string, lang.Function) {
 	name := "reverse"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -462,6 +559,11 @@ func reverse() (string, lang.Function) {
 	return name, fn
 }
 
+// ssort returns the function list.sort.
+// Creates a new sorted list in ascending order.
+
+// ssort returns the function list.sort.
+// Creates a new sorted list in ascending order.
 func ssort() (string, lang.Function) {
 	name := "sort"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -482,6 +584,11 @@ func ssort() (string, lang.Function) {
 	return name, fn
 }
 
+// sortDesc returns the function list.sortDesc.
+// Creates a new sorted list in descending order.
+
+// sortDesc returns the function list.sortDesc.
+// Creates a new sorted list in descending order.
 func sortDesc() (string, lang.Function) {
 	name := "sortDesc"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -502,6 +609,11 @@ func sortDesc() (string, lang.Function) {
 	return name, fn
 }
 
+// shuffle returns the function list.shuffle.
+// Creates a new list with elements in random order.
+
+// shuffle returns the function list.shuffle.
+// Creates a new list with elements in random order.
 func shuffle() (string, lang.Function) {
 	name := "shuffle"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -523,6 +635,11 @@ func shuffle() (string, lang.Function) {
 	return name, fn
 }
 
+// unique returns the function list.unique.
+// Creates a new list with duplicate values removed.
+
+// unique returns the function list.unique.
+// Creates a new list with duplicate values removed.
 func unique() (string, lang.Function) {
 	name := "unique"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -547,6 +664,11 @@ func unique() (string, lang.Function) {
 	return name, fn
 }
 
+// flatten returns the function list.flatten.
+// Flattens nested lists up to specified depth.
+
+// flatten returns the function list.flatten.
+// Flattens nested lists up to specified depth.
 func flatten() (string, lang.Function) {
 	name := "flatten"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -573,6 +695,7 @@ func flatten() (string, lang.Function) {
 	return name, fn
 }
 
+// flattenList returns a list in which nested lists are replaced with their elements.
 func flattenList(list lang.ListValue, depth int) lang.ListValue {
 	if depth <= 0 {
 		return list
@@ -589,6 +712,11 @@ func flattenList(list lang.ListValue, depth int) lang.ListValue {
 	return result
 }
 
+// contains returns the function list.contains.
+// Checks if a list contains a specific value.
+
+// contains returns the function list.contains.
+// Checks if a list contains a specific value.
 func contains() (string, lang.Function) {
 	name := "contains"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -610,6 +738,11 @@ func contains() (string, lang.Function) {
 	return name, fn
 }
 
+// indexOf returns the function list.indexOf.
+// Finds the first index of a value in a list.
+
+// indexOf returns the function list.indexOf.
+// Finds the first index of a value in a list.
 func indexOf() (string, lang.Function) {
 	name := "indexOf"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -642,6 +775,11 @@ func indexOf() (string, lang.Function) {
 	return name, fn
 }
 
+// lastIndexOf returns the function list.lastIndexOf.
+// Finds the last index of a value in a list.
+
+// lastIndexOf returns the function list.lastIndexOf.
+// Finds the last index of a value in a list.
 func lastIndexOf() (string, lang.Function) {
 	name := "lastIndexOf"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -663,6 +801,11 @@ func lastIndexOf() (string, lang.Function) {
 	return name, fn
 }
 
+// count returns the function list.count.
+// Counts occurrences of a value in a list.
+
+// count returns the function list.count.
+// Counts occurrences of a value in a list.
 func count() (string, lang.Function) {
 	name := "count"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -685,6 +828,11 @@ func count() (string, lang.Function) {
 	return name, fn
 }
 
+// rrange returns the function list.range.
+// Creates a list of numbers within a range.
+
+// rrange returns the function list.range.
+// Creates a list of numbers within a range.
 func rrange() (string, lang.Function) {
 	name := "range"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -736,6 +884,11 @@ func rrange() (string, lang.Function) {
 	return name, fn
 }
 
+// repeat returns the function list.repeat.
+// Creates a list with a value repeated N times.
+
+// repeat returns the function list.repeat.
+// Creates a list with a value repeated N times.
 func repeat() (string, lang.Function) {
 	name := "repeat"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -763,6 +916,11 @@ func repeat() (string, lang.Function) {
 	return name, fn
 }
 
+// zip returns the function list.zip.
+// Combines multiple lists element-wise into tuples.
+
+// zip returns the function list.zip.
+// Combines multiple lists element-wise into tuples.
 func zip() (string, lang.Function) {
 	name := "zip"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -797,6 +955,11 @@ func zip() (string, lang.Function) {
 	return name, fn
 }
 
+// filter returns the function list.filter.
+// Removes null and falsy values from a list.
+
+// filter returns the function list.filter.
+// Removes null and falsy values from a list.
 func filter() (string, lang.Function) {
 	name := "filter"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -818,6 +981,11 @@ func filter() (string, lang.Function) {
 	return name, fn
 }
 
+// mmap returns the function list.map.
+// Identity function that returns a copy of the list.
+
+// mmap returns the function list.map.
+// Identity function that returns a copy of the list.
 func mmap() (string, lang.Function) {
 	name := "map"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -835,6 +1003,7 @@ func mmap() (string, lang.Function) {
 	return name, fn
 }
 
+// compareValues returns -1, 0 or 1 for the order of two values.
 func compareValues(a, b lang.Value) int {
 	aNum, aErr := lib.ToNumber(a)
 	bNum, bErr := lib.ToNumber(b)
@@ -858,10 +1027,12 @@ func compareValues(a, b lang.Value) int {
 	return 0
 }
 
+// equalValues returns whether two values are equal.
 func equalValues(a, b lang.Value) bool {
 	return valueToString(a) == valueToString(b)
 }
 
+// valueToString returns a value as text.
 func valueToString(v lang.Value) string {
 	switch val := v.(type) {
 	case lang.StringValue:
@@ -880,6 +1051,7 @@ func valueToString(v lang.Value) string {
 	}
 }
 
+// isNullValue returns whether a value is null.
 func isNullValue(v lang.Value) bool {
 	switch val := v.(type) {
 	case lang.StringValue:
@@ -895,6 +1067,7 @@ func isNullValue(v lang.Value) bool {
 	}
 }
 
+// listFunctions lists the functions of this library.
 var listFunctions = []func() (string, lang.Function){
 	length,
 	isEmpty,
@@ -931,6 +1104,7 @@ var listFunctions = []func() (string, lang.Function){
 	mmap,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range listFunctions {

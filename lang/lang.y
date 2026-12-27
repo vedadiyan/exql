@@ -36,31 +36,26 @@ package lang
 %token DOT COMMA QUOTE DQUOTE COLON
 %token QMARK
 
-%type <expr> expr logical_expr equality_expr relational_expr additive_expr multiplicative_expr unary_expr primary_expr
+%type <expr> expr and_expr not_expr equality_expr relational_expr additive_expr multiplicative_expr unary_expr primary_expr
 %type <expr> field_access function_call list_literal
 %type <exprList> argument_list expression_list
-
-%left OR
-%left AND
-%left IN
-%left EQ NE
-%left LT LE GT GE
-%left '+' '-'
-%left '*' '/'
-%right NOT UMINUS
-%left DOT LBRACKET
 
 %%
 
 program: expr { yylex.(*yyLex).result = $1 }
 
-expr: logical_expr { $$ = $1 }
+expr: expr OR and_expr {
+        $$ = &BinaryOpNode{Left: $1, Right: $3, Operator: "or"}
+    }
+    | and_expr { $$ = $1 }
 
-logical_expr: logical_expr AND equality_expr {
+and_expr: and_expr AND not_expr {
         $$ = &BinaryOpNode{Left: $1, Right: $3, Operator: "and"}
     }
-    | logical_expr OR equality_expr {
-        $$ = &BinaryOpNode{Left: $1, Right: $3, Operator: "or"}
+    | not_expr { $$ = $1 }
+
+not_expr: NOT not_expr {
+        $$ = &UnaryOpNode{Operand: $2, Operator: "not"}
     }
     | equality_expr { $$ = $1 }
 
@@ -108,10 +103,7 @@ multiplicative_expr: multiplicative_expr '*' unary_expr {
     }
     | unary_expr { $$ = $1 }
 
-unary_expr: NOT unary_expr {
-        $$ = &UnaryOpNode{Operand: $2, Operator: "not"}
-    }
-    | '-' unary_expr %prec UMINUS {
+unary_expr: '-' unary_expr {
         $$ = &UnaryOpNode{Operand: $2, Operator: "-"}
     }
     | primary_expr { $$ = $1 }
@@ -154,7 +146,7 @@ field_access: primary_expr DOT IDENTIFIER {
         $$ = &IndexAccessNode{Object: $1, Index: &RangeNode{ Begin: NumberValue(0), End: $4}}
     }
     | primary_expr LBRACKET expr COLON RBRACKET {
-        $$ = &IndexAccessNode{Object: $1, Index: &RangeNode{ Begin: $3, End: NumberValue(-1)}}
+        $$ = &IndexAccessNode{Object: $1, Index: &RangeNode{ Begin: $3, End: nil}}
     }
 
 function_call: IDENTIFIER LPAREN argument_list RPAREN {
@@ -193,8 +185,13 @@ expression_list: expr {
 
 %%
 
-func ParseExpression(input string) (ExprNode, error) {
+func init() {
+	// This is set once, because expressions can be parsed at the same time.
 	yyErrorVerbose = true
+}
+
+// ParseExpression returns the tree of an expression.
+func ParseExpression(input string) (ExprNode, error) {
 	lexer := &yyLex{input: input}
 	yyParse(lexer)
 	if lexer.error != nil {

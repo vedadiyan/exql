@@ -553,9 +553,9 @@ func TestQuery(t *testing.T) {
 	}
 
 	expectedParams := map[string]lang.ListValue{
-		"page":   {"1"},
-		"limit":  {"10"},
-		"search": {"test query"},
+		"page":   {lang.StringValue("1")},
+		"limit":  {lang.StringValue("10")},
+		"search": {lang.StringValue("test query")},
 	}
 
 	for key, expectedValue := range expectedParams {
@@ -580,7 +580,7 @@ func TestQueryParam(t *testing.T) {
 		{
 			name:      "existing param",
 			paramName: "page",
-			expected:  lang.ListValue{"1"},
+			expected:  lang.StringValue("1"),
 			hasError:  false,
 		},
 		{
@@ -663,9 +663,14 @@ func TestIP(t *testing.T) {
 		expected lang.Value
 	}{
 		{
-			name:     "X-Forwarded-For with multiple IPs",
+			name:     "port is removed",
+			ctx:      New(&http.Request{RemoteAddr: "[::1]:1234"}),
+			expected: lang.StringValue("::1"),
+		},
+		{
+			name:     "headers are ignored",
 			ctx:      mockRequest(),
-			expected: lang.StringValue("192.168.1.1"), // First IP from X-Forwarded-For should take precedence
+			expected: lang.StringValue("192.168.1.100"), // Every client can set X-Forwarded-For
 		},
 	}
 
@@ -1148,7 +1153,7 @@ func TestExport(t *testing.T) {
 
 	expectedFunctions := []string{
 		"header", "headers", "method", "path", "query", "queryParam",
-		"body", "status", "ip", "userAgent", "contentType", "contentLength",
+		"body", "status", "ip", "forwardedFor", "userAgent", "contentType", "contentLength",
 		"host", "scheme", "port", "cookies", "cookie", "referer",
 		"authorization", "accept", "trailer", "trailers", "routeValues",
 		"pattern", "proto", "protoMajor", "protoMinor", "transferEncoding", "url",
@@ -1223,5 +1228,60 @@ func BenchmarkUrl(b *testing.B) {
 
 	for i := 0; i < b.N; i++ {
 		fn(args)
+	}
+}
+
+func TestForwardedFor(t *testing.T) {
+	_, fn := forwardedForFn()
+	result, err := fn([]lang.Value{createMockContextWithHeaders(http.Header{"X-Forwarded-For": {"1.1.1.1, 2.2.2.2", "3.3.3.3"}})})
+	expected := lang.ListValue{lang.StringValue("1.1.1.1"), lang.StringValue("2.2.2.2"), lang.StringValue("3.3.3.3")}
+	if err != nil || !reflect.DeepEqual(result, expected) {
+		t.Errorf("Expected %v, got %v, %v", expected, result, err)
+	}
+	for _, args := range [][]lang.Value{{}, {lang.StringValue("a")}} {
+		if _, err := fn(args); err == nil {
+			t.Errorf("Expected error for %v", args)
+		}
+	}
+}
+
+func TestRouteValuePatterns(t *testing.T) {
+	_, fn := routeValuesFn()
+	tests := []struct {
+		pattern  string
+		path     string
+		expected lang.MapValue
+	}{
+		{"/users/:id", "/users/42", lang.MapValue{"id": lang.StringValue("42")}},
+		{"GET example.com/users/{id}/{rest...}", "/users/42/a/b", lang.MapValue{"id": lang.StringValue("42"), "rest": lang.StringValue("a/b")}},
+		{"/users/{$}", "/users/", lang.MapValue{}},
+		{"/a/:b/:c", "/a", lang.MapValue{}},
+		{"", "/a", lang.MapValue{}},
+	}
+	for _, tt := range tests {
+		result, err := fn([]lang.Value{New(&http.Request{Pattern: tt.pattern, URL: &url.URL{Path: tt.path}})})
+		if err != nil || !reflect.DeepEqual(result, tt.expected) {
+			t.Errorf("%s: expected %v, got %v, %v", tt.pattern, tt.expected, result, err)
+		}
+	}
+}
+
+// A response that was not received by a client has no request, and so no URL.
+func TestWithoutURL(t *testing.T) {
+	response := New(&http.Response{})
+	for _, tt := range []func() (string, lang.Function){queryFn, routeValuesFn, urlFn} {
+		name, fn := tt()
+		if result, err := fn([]lang.Value{response}); err != nil || len(result.(lang.MapValue)) != 0 {
+			t.Errorf("%s: got %v, %v", name, result, err)
+		}
+	}
+	_, fn := queryParamFn()
+	if result, err := fn([]lang.Value{response, lang.StringValue("a")}); err != nil || result != nil {
+		t.Errorf("queryParam: got %v, %v", result, err)
+	}
+	for _, args := range [][]lang.Value{{lang.StringValue("a"), lang.StringValue("a")}, {response, lang.ListValue{}}} {
+		if _, err := fn(args); err == nil {
+			t.Errorf("Expected error for %v", args)
+		}
 	}
 }

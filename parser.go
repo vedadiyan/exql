@@ -19,11 +19,13 @@ import (
 	"github.com/vedadiyan/exql/lang"
 )
 
+// Parse returns the tree of an expression. It can be evaluated any number of times, also at the same time.
 func Parse(expr string) (lang.ExprNode, error) {
 
 	return lang.ParseExpression(expr)
 }
 
+// Eval parses and evaluates an expression.
 func Eval(expr string, context lang.Context) (lang.Value, error) {
 	result, err := Parse(expr)
 	if err != nil {

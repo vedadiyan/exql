@@ -73,7 +73,13 @@ user.name              // Field access
 user['name']           // Index access with string
 items[0]               // Index access with number
 users.name             // Field access on lists (maps to all elements)
+items[1:3]             // Elements 1 and 2. The end is not included
+items[1:]              // Everything except the first element
+items[-2:]             // The last two elements
+users[?].name          // Every element of a list, or every value of a map
 ```
+
+A position outside the list is an error for `items[9]`, but not for a range.
 
 ### Operators
 
@@ -95,12 +101,32 @@ x > 5       // Greater than
 x >= 5      // Greater than or equal
 ```
 
+Values are only equal if they have the same type, so `1 == '1'` is false. For the order, two numbers are compared as numbers, also if one of them is written as text, and two other texts are compared by their characters. Everything else, such as `null < 5`, is an error.
+
 #### Logical
 ```javascript
 true and false    // Logical AND
 true or false     // Logical OR
 not true          // Logical NOT
 ```
+
+The right side of `and` and `or` is only evaluated if it matters.
+
+#### Priority
+
+From the highest to the lowest. Use parentheses for another order.
+
+1. `x.y`, `x[y]`, `f(x)`
+2. `-x`
+3. `*`, `/`
+4. `+`, `-`
+5. `<`, `<=`, `>`, `>=`, `in`, `not in`
+6. `==`, `!=`
+7. `not`
+8. `and`
+9. `or`
+
+So `not a == b` means `not (a == b)`, and `a or b and c` means `a or (b and c)`.
 
 #### Membership
 ```javascript
@@ -288,7 +314,7 @@ ToBool("hello")    // true
 
 ## Error Handling
 
-EXQL provides detailed error information for both parsing and evaluation:
+EXQL provides detailed error information for both parsing and evaluation. Characters that do not belong to the language, texts that are not closed and functions that do not exist are errors. A variable that does not exist is `null`.
 
 ```go
 result, err := exql.Eval("invalid + + syntax", ctx)
@@ -301,9 +327,8 @@ if err != nil {
 ## Performance Considerations
 
 - Use `Parse` once and `Evaluate` multiple times for repeated expressions
-- Built-in libraries are loaded on-demand
-- Context creation is lightweight
-- Expression compilation is cached internally
+- Create the libraries once with `Exports` and share them, because that takes longer than an evaluation
+- An expression can be evaluated by several goroutines at the same time
 
 ## Testing
 
@@ -325,13 +350,8 @@ go test ./exql
 
 ## Contributing
 
-Contributions are welcome! Please ensure:
-
-1. All tests pass
-2. New features include tests
-3. Documentation is updated
-4. Code follows Go conventions
+See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) for vulnerabilities.
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+[Apache 2.0](LICENSE)

@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package crypt provides the functions of the library crypt.
 package crypt
 
 import (
@@ -34,6 +36,9 @@ import (
 )
 
 // Base64 Functions
+
+// base64Encode returns the function crypt.base64Encode.
+// Encodes a string to Base64 format.
 func base64Encode() (string, lang.Function) {
 	name := "base64Encode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -49,6 +54,11 @@ func base64Encode() (string, lang.Function) {
 	return name, fn
 }
 
+// base64Decode returns the function crypt.base64Decode.
+// Decodes a Base64 string to its original form.
+
+// base64Decode returns the function crypt.base64Decode.
+// Decodes a Base64 string to its original form.
 func base64Decode() (string, lang.Function) {
 	name := "base64Decode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -68,6 +78,11 @@ func base64Decode() (string, lang.Function) {
 	return name, fn
 }
 
+// base64UrlEncode returns the function crypt.base64UrlEncode.
+// Encodes a string to URL-safe Base64 format.
+
+// base64UrlEncode returns the function crypt.base64UrlEncode.
+// Encodes a string to URL-safe Base64 format.
 func base64UrlEncode() (string, lang.Function) {
 	name := "base64UrlEncode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -83,6 +98,11 @@ func base64UrlEncode() (string, lang.Function) {
 	return name, fn
 }
 
+// base64UrlDecode returns the function crypt.base64UrlDecode.
+// Decodes a URL-safe Base64 string to its original form.
+
+// base64UrlDecode returns the function crypt.base64UrlDecode.
+// Decodes a URL-safe Base64 string to its original form.
 func base64UrlDecode() (string, lang.Function) {
 	name := "base64UrlDecode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -103,6 +123,9 @@ func base64UrlDecode() (string, lang.Function) {
 }
 
 // Hex Functions
+
+// hexEncode returns the function crypt.hexEncode.
+// Encodes a string to hexadecimal format.
 func hexEncode() (string, lang.Function) {
 	name := "hexEncode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -118,6 +141,11 @@ func hexEncode() (string, lang.Function) {
 	return name, fn
 }
 
+// hexDecode returns the function crypt.hexDecode.
+// Decodes a hexadecimal string to its original form.
+
+// hexDecode returns the function crypt.hexDecode.
+// Decodes a hexadecimal string to its original form.
 func hexDecode() (string, lang.Function) {
 	name := "hexDecode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -138,6 +166,9 @@ func hexDecode() (string, lang.Function) {
 }
 
 // Hash Functions
+
+// hashMD5 returns the function crypt.hashMd5.
+// Generates an MD5 hash of the input string.
 func hashMD5() (string, lang.Function) {
 	name := "hashMd5"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -154,6 +185,11 @@ func hashMD5() (string, lang.Function) {
 	return name, fn
 }
 
+// hashSHA1 returns the function crypt.hashSha1.
+// Generates a SHA-1 hash of the input string.
+
+// hashSHA1 returns the function crypt.hashSha1.
+// Generates a SHA-1 hash of the input string.
 func hashSHA1() (string, lang.Function) {
 	name := "hashSha1"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -170,6 +206,11 @@ func hashSHA1() (string, lang.Function) {
 	return name, fn
 }
 
+// hashSHA224 returns the function crypt.hashSha224.
+// Generates a SHA-224 hash of the input string.
+
+// hashSHA224 returns the function crypt.hashSha224.
+// Generates a SHA-224 hash of the input string.
 func hashSHA224() (string, lang.Function) {
 	name := "hashSha224"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -186,6 +227,11 @@ func hashSHA224() (string, lang.Function) {
 	return name, fn
 }
 
+// hashSHA256 returns the function crypt.hashSha256.
+// Generates a SHA-256 hash of the input string.
+
+// hashSHA256 returns the function crypt.hashSha256.
+// Generates a SHA-256 hash of the input string.
 func hashSHA256() (string, lang.Function) {
 	name := "hashSha256"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -202,6 +248,11 @@ func hashSHA256() (string, lang.Function) {
 	return name, fn
 }
 
+// hashSHA384 returns the function crypt.hashSha384.
+// Generates a SHA-384 hash of the input string.
+
+// hashSHA384 returns the function crypt.hashSha384.
+// Generates a SHA-384 hash of the input string.
 func hashSHA384() (string, lang.Function) {
 	name := "hashSha384"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -218,6 +269,11 @@ func hashSHA384() (string, lang.Function) {
 	return name, fn
 }
 
+// hashSHA512 returns the function crypt.hashSha512.
+// Generates a SHA-512 hash of the input string.
+
+// hashSHA512 returns the function crypt.hashSha512.
+// Generates a SHA-512 hash of the input string.
 func hashSHA512() (string, lang.Function) {
 	name := "hashSha512"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -234,6 +290,11 @@ func hashSHA512() (string, lang.Function) {
 	return name, fn
 }
 
+// hashCRC32 returns the function crypt.hashCrc32.
+// Generates a CRC32 checksum of the input string.
+
+// hashCRC32 returns the function crypt.hashCrc32.
+// Generates a CRC32 checksum of the input string.
 func hashCRC32() (string, lang.Function) {
 	name := "hashCrc32"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -251,6 +312,9 @@ func hashCRC32() (string, lang.Function) {
 }
 
 // HMAC Functions
+
+// hmacMD5 returns the function crypt.hmacMd5.
+// Generates an HMAC-MD5 signature.
 func hmacMD5() (string, lang.Function) {
 	name := "hmacMd5"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -273,6 +337,11 @@ func hmacMD5() (string, lang.Function) {
 	return name, fn
 }
 
+// hmacSHA1 returns the function crypt.hmacSha1.
+// Generates an HMAC-SHA1 signature.
+
+// hmacSHA1 returns the function crypt.hmacSha1.
+// Generates an HMAC-SHA1 signature.
 func hmacSHA1() (string, lang.Function) {
 	name := "hmacSha1"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -295,6 +364,11 @@ func hmacSHA1() (string, lang.Function) {
 	return name, fn
 }
 
+// hmacSHA256 returns the function crypt.hmacSha256.
+// Generates an HMAC-SHA256 signature.
+
+// hmacSHA256 returns the function crypt.hmacSha256.
+// Generates an HMAC-SHA256 signature.
 func hmacSHA256() (string, lang.Function) {
 	name := "hmacSha256"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -317,6 +391,11 @@ func hmacSHA256() (string, lang.Function) {
 	return name, fn
 }
 
+// hmacSHA512 returns the function crypt.hmacSha512.
+// Generates an HMAC-SHA512 signature.
+
+// hmacSHA512 returns the function crypt.hmacSha512.
+// Generates an HMAC-SHA512 signature.
 func hmacSHA512() (string, lang.Function) {
 	name := "hmacSha512"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -340,6 +419,9 @@ func hmacSHA512() (string, lang.Function) {
 }
 
 // Binary/ASCII Functions
+
+// toBinary returns the function crypt.toBinary.
+// Converts a number or string to binary representation.
 func toBinary() (string, lang.Function) {
 	name := "toBinary"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -366,6 +448,11 @@ func toBinary() (string, lang.Function) {
 	return name, fn
 }
 
+// fromBinary returns the function crypt.fromBinary.
+// Converts binary string back to number or string.
+
+// fromBinary returns the function crypt.fromBinary.
+// Converts binary string back to number or string.
 func fromBinary() (string, lang.Function) {
 	name := "fromBinary"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -401,6 +488,11 @@ func fromBinary() (string, lang.Function) {
 	return name, fn
 }
 
+// toOctal returns the function crypt.toOctal.
+// Converts a number to octal representation.
+
+// toOctal returns the function crypt.toOctal.
+// Converts a number to octal representation.
 func toOctal() (string, lang.Function) {
 	name := "toOctal"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -418,6 +510,11 @@ func toOctal() (string, lang.Function) {
 	return name, fn
 }
 
+// fromOctal returns the function crypt.fromOctal.
+// Converts octal string back to number.
+
+// fromOctal returns the function crypt.fromOctal.
+// Converts octal string back to number.
 func fromOctal() (string, lang.Function) {
 	name := "fromOctal"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -440,6 +537,9 @@ func fromOctal() (string, lang.Function) {
 }
 
 // ASCII Functions
+
+// toASCII returns the function crypt.toAscii.
+// Converts a string to ASCII code array.
 func toASCII() (string, lang.Function) {
 	name := "toAscii"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -462,6 +562,11 @@ func toASCII() (string, lang.Function) {
 	return name, fn
 }
 
+// fromASCII returns the function crypt.fromAscii.
+// Converts ASCII code array back to string.
+
+// fromASCII returns the function crypt.fromAscii.
+// Converts ASCII code array back to string.
 func fromASCII() (string, lang.Function) {
 	name := "fromAscii"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -493,6 +598,9 @@ func fromASCII() (string, lang.Function) {
 }
 
 // URL-safe encoding functions
+
+// base32Encode returns the function crypt.base32Encode.
+// Encodes a string to Base32 format.
 func base32Encode() (string, lang.Function) {
 	name := "base32Encode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -509,6 +617,11 @@ func base32Encode() (string, lang.Function) {
 	return name, fn
 }
 
+// base32Decode returns the function crypt.base32Decode.
+// Decodes a Base32 string to its original form.
+
+// base32Decode returns the function crypt.base32Decode.
+// Decodes a Base32 string to its original form.
 func base32Decode() (string, lang.Function) {
 	name := "base32Decode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -529,6 +642,9 @@ func base32Decode() (string, lang.Function) {
 }
 
 // Escape/Unescape Functions
+
+// htmlEscape returns the function crypt.htmlEscape.
+// Escapes HTML special characters in a string.
 func htmlEscape() (string, lang.Function) {
 	name := "htmlEscape"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -545,6 +661,11 @@ func htmlEscape() (string, lang.Function) {
 	return name, fn
 }
 
+// htmlUnescape returns the function crypt.htmlUnescape.
+// Unescapes HTML entities in a string.
+
+// htmlUnescape returns the function crypt.htmlUnescape.
+// Unescapes HTML entities in a string.
 func htmlUnescape() (string, lang.Function) {
 	name := "htmlUnescape"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -562,6 +683,9 @@ func htmlUnescape() (string, lang.Function) {
 }
 
 // Hash verification functions
+
+// hashVerify returns the function crypt.hashVerify.
+// Verifies if an input matches the expected hash using specified algorithm.
 func hashVerify() (string, lang.Function) {
 	name := "hashVerify"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -642,6 +766,7 @@ func base32EncodeString(data []byte) string {
 	return result
 }
 
+// base32DecodeString decodes a text and adds the padding if it is missing.
 func base32DecodeString(s string) []byte {
 	const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 
@@ -673,6 +798,7 @@ func base32DecodeString(s string) []byte {
 	return result
 }
 
+// encodingFunctions lists the functions of this library.
 var encodingFunctions = []func() (string, lang.Function){
 	base64Encode,
 	base64Decode,
@@ -704,6 +830,7 @@ var encodingFunctions = []func() (string, lang.Function){
 	hashVerify,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range encodingFunctions {

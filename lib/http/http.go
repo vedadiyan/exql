@@ -13,17 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package http provides the functions of the library http.
 package http
 
 import (
 	"fmt"
 	"io"
+	"net"
 	"strings"
 
 	"github.com/vedadiyan/exql/lang"
 	"github.com/vedadiyan/exql/lib"
 )
 
+// headerFn returns the function http.header.
+// Retrieves a specific HTTP header value from the request context.
+
+// headerFn returns the function http.header.
+// Retrieves a specific HTTP header value from the request context.
 func headerFn() (string, lang.Function) {
 	name := "header"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -44,6 +52,11 @@ func headerFn() (string, lang.Function) {
 	return name, fn
 }
 
+// headersFn returns the function http.headers.
+// Retrieves all HTTP headers from the request context.
+
+// headersFn returns the function http.headers.
+// Retrieves all HTTP headers from the request context.
 func headersFn() (string, lang.Function) {
 	name := "headers"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -60,7 +73,7 @@ func headersFn() (string, lang.Function) {
 		for key, val := range protocol.Headers() {
 			values := make(lang.ListValue, len(val))
 			for i := 0; i < len(val); i++ {
-				values[i] = val[i]
+				values[i] = lang.StringValue(val[i])
 			}
 			value[key] = values
 		}
@@ -69,6 +82,7 @@ func headersFn() (string, lang.Function) {
 	return name, fn
 }
 
+// trailerFn returns the function http.trailer.
 func trailerFn() (string, lang.Function) {
 	name := "trailer"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -89,6 +103,7 @@ func trailerFn() (string, lang.Function) {
 	return name, fn
 }
 
+// trailersFn returns the function http.trailers.
 func trailersFn() (string, lang.Function) {
 	name := "trailers"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -105,7 +120,7 @@ func trailersFn() (string, lang.Function) {
 		for key, val := range protocol.Trailers() {
 			values := make(lang.ListValue, len(val))
 			for i := 0; i < len(val); i++ {
-				values[i] = val[i]
+				values[i] = lang.StringValue(val[i])
 			}
 			value[key] = values
 		}
@@ -114,6 +129,7 @@ func trailersFn() (string, lang.Function) {
 	return name, fn
 }
 
+// routeValuesFn returns the function http.routeValues.
 func routeValuesFn() (string, lang.Function) {
 	name := "routeValues"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -126,17 +142,37 @@ func routeValuesFn() (string, lang.Function) {
 		}
 
 		value := make(lang.MapValue)
+		address := protocol.Url()
+		if address == nil {
+			return value, nil
+		}
 
-		pattern := strings.Split(protocol.Pattern(), "/")
-		path := strings.Split(protocol.Url().Path, "/")
-		for i := 0; i < len(pattern); i++ {
-			value[strings.TrimLeft(pattern[i], ":")] = path[i]
+		pattern := protocol.Pattern()
+		if i := strings.IndexByte(pattern, '/'); i > 0 {
+			// The method and the host are in front of the path.
+			pattern = pattern[i:]
+		}
+		names := strings.Split(pattern, "/")
+		path := strings.Split(address.Path, "/")
+		for i, name := range names {
+			if i >= len(path) {
+				break
+			}
+			switch {
+			case strings.HasPrefix(name, ":"):
+				value[name[1:]] = lang.StringValue(path[i])
+			case strings.HasPrefix(name, "{") && strings.HasSuffix(name, "...}"):
+				value[name[1:len(name)-4]] = lang.StringValue(strings.Join(path[i:], "/"))
+			case strings.HasPrefix(name, "{") && strings.HasSuffix(name, "}") && name != "{$}":
+				value[name[1:len(name)-1]] = lang.StringValue(path[i])
+			}
 		}
 		return value, nil
 	}
 	return name, fn
 }
 
+// patternFn returns the function http.pattern.
 func patternFn() (string, lang.Function) {
 	name := "pattern"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -153,6 +189,7 @@ func patternFn() (string, lang.Function) {
 	return name, fn
 }
 
+// protoFn returns the function http.proto.
 func protoFn() (string, lang.Function) {
 	name := "proto"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -169,6 +206,7 @@ func protoFn() (string, lang.Function) {
 	return name, fn
 }
 
+// protoMajorFn returns the function http.protoMajor.
 func protoMajorFn() (string, lang.Function) {
 	name := "protoMajor"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -185,6 +223,7 @@ func protoMajorFn() (string, lang.Function) {
 	return name, fn
 }
 
+// protoMinorFn returns the function http.protoMinor.
 func protoMinorFn() (string, lang.Function) {
 	name := "protoMinor"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -201,6 +240,7 @@ func protoMinorFn() (string, lang.Function) {
 	return name, fn
 }
 
+// transferEncodingFn returns the function http.transferEncoding.
 func transferEncodingFn() (string, lang.Function) {
 	name := "transferEncoding"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -225,6 +265,11 @@ func transferEncodingFn() (string, lang.Function) {
 	return name, fn
 }
 
+// methodFn returns the function http.method.
+// Retrieves the HTTP method from the request context.
+
+// methodFn returns the function http.method.
+// Retrieves the HTTP method from the request context.
 func methodFn() (string, lang.Function) {
 	name := "method"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -241,6 +286,11 @@ func methodFn() (string, lang.Function) {
 	return name, fn
 }
 
+// pathFn returns the function http.path.
+// Retrieves the request path from the request context.
+
+// pathFn returns the function http.path.
+// Retrieves the request path from the request context.
 func pathFn() (string, lang.Function) {
 	name := "path"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -256,6 +306,11 @@ func pathFn() (string, lang.Function) {
 	return name, fn
 }
 
+// queryFn returns the function http.query.
+// Retrieves all query parameters from the request context.
+
+// queryFn returns the function http.query.
+// Retrieves all query parameters from the request context.
 func queryFn() (string, lang.Function) {
 	name := "query"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -268,11 +323,15 @@ func queryFn() (string, lang.Function) {
 		}
 
 		value := make(lang.MapValue)
+		address := protocol.Url()
+		if address == nil {
+			return value, nil
+		}
 
-		for key, val := range protocol.Url().Query() {
+		for key, val := range address.Query() {
 			values := make(lang.ListValue, len(val))
 			for i := 0; i < len(val); i++ {
-				values[i] = val[i]
+				values[i] = lang.StringValue(val[i])
 			}
 			value[key] = values
 		}
@@ -281,30 +340,43 @@ func queryFn() (string, lang.Function) {
 	return name, fn
 }
 
+// queryParamFn returns the function http.queryParam.
+// Retrieves a specific query parameter value.
+
+// queryParamFn returns the function http.queryParam.
+// Retrieves a specific query parameter value.
 func queryParamFn() (string, lang.Function) {
 	name := "queryParam"
-	_, Query := queryFn()
 	fn := func(args []lang.Value) (lang.Value, error) {
 		if len(args) != 2 {
 			return nil, lib.ArgumentError(name, 2)
 		}
-		queryParams, err := Query(args[:1])
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", name, err)
+		protocol, ok := args[0].(HttpProtocol)
+		if !ok {
+			return nil, lib.ArgumenErrorType(name, 0, "HttpProtocol", args[0])
 		}
 		paramName, err := lib.ToString(args[1])
 		if err != nil {
 			return nil, fmt.Errorf("%s: param name %w", name, err)
 		}
 
-		if queryMap, ok := queryParams.(lang.MapValue); ok {
-			return queryMap[string(paramName)], nil
+		address := protocol.Url()
+		if address == nil {
+			return nil, nil
+		}
+		if values := address.Query()[string(paramName)]; len(values) != 0 {
+			return lang.StringValue(values[0]), nil
 		}
 		return nil, nil
 	}
 	return name, fn
 }
 
+// bodyFn returns the function http.body.
+// Retrieves the request body from the request context.
+
+// bodyFn returns the function http.body.
+// Retrieves the request body from the request context.
 func bodyFn() (string, lang.Function) {
 	name := "body"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -329,6 +401,11 @@ func bodyFn() (string, lang.Function) {
 	return name, fn
 }
 
+// statusFn returns the function http.status.
+// Retrieves the HTTP status code from the request context.
+
+// statusFn returns the function http.status.
+// Retrieves the HTTP status code from the request context.
 func statusFn() (string, lang.Function) {
 	name := "status"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -345,6 +422,11 @@ func statusFn() (string, lang.Function) {
 	return name, fn
 }
 
+// ipFn returns the function http.ip.
+// Retrieves the client IP address, checking various headers and context fields.
+
+// ipFn returns the function http.ip.
+// Retrieves the client IP address, checking various headers and context fields.
 func ipFn() (string, lang.Function) {
 	name := "ip"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -356,19 +438,47 @@ func ipFn() (string, lang.Function) {
 			return nil, lib.ArgumenErrorType(name, 0, "HttpProtocol", args[0])
 		}
 
-		xForwardedFor := protocol.Headers().Get("X-Forwarded-For")
-		if xForwardedFor != "" {
-			return lang.StringValue(strings.TrimSpace(strings.Split(xForwardedFor, ",")[0])), nil
+		// The headers with other addresses can be set by every client, so they are not
+		// used. See forwardedFor.
+		address := protocol.RemoteAddress()
+		if host, _, err := net.SplitHostPort(address); err == nil {
+			address = host
 		}
-		xRealIP := protocol.Headers().Get("X-Real-IP")
-		if xRealIP != "" {
-			return lang.StringValue(xRealIP), nil
-		}
-		return lang.StringValue(protocol.RemoteAddress()), nil
+		return lang.StringValue(address), nil
 	}
 	return name, fn
 }
 
+// forwardedForFn returns the addresses in X-Forwarded-For. Only the ones that a known
+// proxy has added at the end can be trusted.
+
+// forwardedForFn returns the function http.forwardedFor.
+func forwardedForFn() (string, lang.Function) {
+	name := "forwardedFor"
+	fn := func(args []lang.Value) (lang.Value, error) {
+		if len(args) != 1 {
+			return nil, lib.ArgumentError(name, 1)
+		}
+		protocol, ok := args[0].(HttpProtocol)
+		if !ok {
+			return nil, lib.ArgumenErrorType(name, 0, "HttpProtocol", args[0])
+		}
+		value := make(lang.ListValue, 0)
+		for _, header := range protocol.Headers()["X-Forwarded-For"] {
+			for _, address := range strings.Split(header, ",") {
+				value = append(value, lang.StringValue(strings.TrimSpace(address)))
+			}
+		}
+		return value, nil
+	}
+	return name, fn
+}
+
+// userAgentFn returns the function http.userAgent.
+// Retrieves the User-Agent header from the request.
+
+// userAgentFn returns the function http.userAgent.
+// Retrieves the User-Agent header from the request.
 func userAgentFn() (string, lang.Function) {
 	name := "userAgent"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -384,6 +494,11 @@ func userAgentFn() (string, lang.Function) {
 	return name, fn
 }
 
+// contentTypeFn returns the function http.contentType.
+// Retrieves the Content-Type header, excluding parameters.
+
+// contentTypeFn returns the function http.contentType.
+// Retrieves the Content-Type header, excluding parameters.
 func contentTypeFn() (string, lang.Function) {
 	name := "contentType"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -399,6 +514,11 @@ func contentTypeFn() (string, lang.Function) {
 	return name, fn
 }
 
+// contentLengthFn returns the function http.contentLength.
+// Retrieves the Content-Length header as a number.
+
+// contentLengthFn returns the function http.contentLength.
+// Retrieves the Content-Length header as a number.
 func contentLengthFn() (string, lang.Function) {
 	name := "contentLength"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -414,6 +534,11 @@ func contentLengthFn() (string, lang.Function) {
 	return name, fn
 }
 
+// hostFn returns the function http.host.
+// Retrieves the Host header from the request.
+
+// hostFn returns the function http.host.
+// Retrieves the Host header from the request.
 func hostFn() (string, lang.Function) {
 	name := "host"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -429,6 +554,11 @@ func hostFn() (string, lang.Function) {
 	return name, fn
 }
 
+// schemeFn returns the function http.scheme.
+// Retrieves the URL scheme (protocol) from the request.
+
+// schemeFn returns the function http.scheme.
+// Retrieves the URL scheme (protocol) from the request.
 func schemeFn() (string, lang.Function) {
 	name := "scheme"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -444,6 +574,11 @@ func schemeFn() (string, lang.Function) {
 	return name, fn
 }
 
+// portFn returns the function http.port.
+// Retrieves the port number from the request.
+
+// portFn returns the function http.port.
+// Retrieves the port number from the request.
 func portFn() (string, lang.Function) {
 	name := "port"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -459,6 +594,11 @@ func portFn() (string, lang.Function) {
 	return name, fn
 }
 
+// cookiesFn returns the function http.cookies.
+// Retrieves all cookies from the request.
+
+// cookiesFn returns the function http.cookies.
+// Retrieves all cookies from the request.
 func cookiesFn() (string, lang.Function) {
 	name := "cookies"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -503,6 +643,11 @@ func cookiesFn() (string, lang.Function) {
 	return name, fn
 }
 
+// cookieFn returns the function http.cookie.
+// Retrieves a specific cookie value.
+
+// cookieFn returns the function http.cookie.
+// Retrieves a specific cookie value.
 func cookieFn() (string, lang.Function) {
 	name := "cookie"
 	_, Cookies := cookiesFn()
@@ -531,6 +676,7 @@ func cookieFn() (string, lang.Function) {
 	return name, fn
 }
 
+// urlFn returns the function http.url.
 func urlFn() (string, lang.Function) {
 	name := "url"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -545,19 +691,23 @@ func urlFn() (string, lang.Function) {
 		url := protocol.Url()
 
 		value := make(lang.MapValue)
-		value["forceQuery"] = url.ForceQuery
-		value["fragment"] = url.Fragment
-		value["host"] = url.Host
-		value["omitHost"] = url.OmitHost
-		value["opaque"] = url.Opaque
-		value["path"] = url.Path
-		value["rawFragment"] = url.RawFragment
-		value["rawPath"] = url.RawPath
-		value["rawQuery"] = url.RawQuery
-		value["scheme"] = url.Scheme
+		if url == nil {
+			return value, nil
+		}
+		value["forceQuery"] = lang.BoolValue(url.ForceQuery)
+		value["fragment"] = lang.StringValue(url.Fragment)
+		value["host"] = lang.StringValue(url.Host)
+		value["omitHost"] = lang.BoolValue(url.OmitHost)
+		value["opaque"] = lang.StringValue(url.Opaque)
+		value["path"] = lang.StringValue(url.Path)
+		value["rawFragment"] = lang.StringValue(url.RawFragment)
+		value["rawPath"] = lang.StringValue(url.RawPath)
+		value["rawQuery"] = lang.StringValue(url.RawQuery)
+		value["scheme"] = lang.StringValue(url.Scheme)
 		user := make(lang.MapValue)
-		user["username"] = url.User.Username()
-		user["password"], _ = url.User.Password()
+		password, _ := url.User.Password()
+		user["username"] = lang.StringValue(url.User.Username())
+		user["password"] = lang.StringValue(password)
 		value["user"] = user
 
 		return value, nil
@@ -565,6 +715,11 @@ func urlFn() (string, lang.Function) {
 	return name, fn
 }
 
+// refererFn returns the function http.referer.
+// Retrieves the Referer header from the request.
+
+// refererFn returns the function http.referer.
+// Retrieves the Referer header from the request.
 func refererFn() (string, lang.Function) {
 	name := "referer"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -580,6 +735,11 @@ func refererFn() (string, lang.Function) {
 	return name, fn
 }
 
+// authorizationFn returns the function http.authorization.
+// Retrieves the Authorization header from the request.
+
+// authorizationFn returns the function http.authorization.
+// Retrieves the Authorization header from the request.
 func authorizationFn() (string, lang.Function) {
 	name := "authorization"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -595,6 +755,11 @@ func authorizationFn() (string, lang.Function) {
 	return name, fn
 }
 
+// acceptFn returns the function http.accept.
+// Retrieves the Accept header from the request.
+
+// acceptFn returns the function http.accept.
+// Retrieves the Accept header from the request.
 func acceptFn() (string, lang.Function) {
 	name := "accept"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -610,6 +775,7 @@ func acceptFn() (string, lang.Function) {
 	return name, fn
 }
 
+// httpFunctions lists the functions of this library.
 var httpFunctions = []func() (string, lang.Function){
 	headerFn,
 	headersFn,
@@ -620,6 +786,7 @@ var httpFunctions = []func() (string, lang.Function){
 	bodyFn,
 	statusFn,
 	ipFn,
+	forwardedForFn,
 	userAgentFn,
 	contentTypeFn,
 	contentLengthFn,
@@ -642,6 +809,7 @@ var httpFunctions = []func() (string, lang.Function){
 	urlFn,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range httpFunctions {

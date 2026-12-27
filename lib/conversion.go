@@ -48,6 +48,7 @@ func ToString(v lang.Value) (lang.StringValue, error) {
 	}
 }
 
+// ToNumber returns a value as a number. A text must contain a number.
 func ToNumber(v lang.Value) (float64, error) {
 	switch val := v.(type) {
 	case int:
@@ -116,6 +117,7 @@ func ToNumber(v lang.Value) (float64, error) {
 	}
 }
 
+// ToBool returns a value as a boolean. Zero, empty values and null are false.
 func ToBool(v lang.Value) (bool, error) {
 	switch val := v.(type) {
 	case bool:

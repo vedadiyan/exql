@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package json provides the functions of the library json.
 package json
 
 import (
@@ -25,6 +27,11 @@ import (
 	"github.com/vedadiyan/exql/lib"
 )
 
+// parse returns the function json.parse.
+// Parses a JSON string into a structured value.
+
+// parse returns the function json.parse.
+// Parses a JSON string into a structured value.
 func parse() (string, lang.Function) {
 	name := "parse"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -45,6 +52,11 @@ func parse() (string, lang.Function) {
 	return name, fn
 }
 
+// sstring returns the function json.string.
+// Converts data to a JSON string representation.
+
+// sstring returns the function json.string.
+// Converts data to a JSON string representation.
 func sstring() (string, lang.Function) {
 	name := "string"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -76,6 +88,11 @@ func sstring() (string, lang.Function) {
 	return name, fn
 }
 
+// valid returns the function json.valid.
+// Checks if a string is valid JSON.
+
+// valid returns the function json.valid.
+// Checks if a string is valid JSON.
 func valid() (string, lang.Function) {
 	name := "valid"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -93,6 +110,11 @@ func valid() (string, lang.Function) {
 	return name, fn
 }
 
+// get returns the function json.get.
+// Retrieves a value from JSON data using dot notation path.
+
+// get returns the function json.get.
+// Retrieves a value from JSON data using dot notation path.
 func get() (string, lang.Function) {
 	name := "get"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -119,6 +141,11 @@ func get() (string, lang.Function) {
 	return name, fn
 }
 
+// set returns the function json.set.
+// Sets a value in JSON data using dot notation path.
+
+// set returns the function json.set.
+// Sets a value in JSON data using dot notation path.
 func set() (string, lang.Function) {
 	name := "set"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -146,6 +173,11 @@ func set() (string, lang.Function) {
 	return name, fn
 }
 
+// remove returns the function json.delete.
+// Removes a value from JSON data using dot notation path.
+
+// remove returns the function json.delete.
+// Removes a value from JSON data using dot notation path.
 func remove() (string, lang.Function) {
 	name := "delete"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -172,6 +204,11 @@ func remove() (string, lang.Function) {
 	return name, fn
 }
 
+// has returns the function json.has.
+// Checks if a path exists in JSON data.
+
+// has returns the function json.has.
+// Checks if a path exists in JSON data.
 func has() (string, lang.Function) {
 	name := "has"
 	_, Get := get()
@@ -188,6 +225,11 @@ func has() (string, lang.Function) {
 	return name, fn
 }
 
+// keys returns the function json.keys.
+// Retrieves all keys from a JSON object.
+
+// keys returns the function json.keys.
+// Retrieves all keys from a JSON object.
 func keys() (string, lang.Function) {
 	name := "keys"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -217,6 +259,11 @@ func keys() (string, lang.Function) {
 	return name, fn
 }
 
+// values returns the function json.values.
+// Retrieves all values from a JSON object or array.
+
+// values returns the function json.values.
+// Retrieves all values from a JSON object or array.
 func values() (string, lang.Function) {
 	name := "values"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -252,6 +299,11 @@ func values() (string, lang.Function) {
 	return name, fn
 }
 
+// length returns the function json.length.
+// Gets the length/size of JSON data.
+
+// length returns the function json.length.
+// Gets the length/size of JSON data.
 func length() (string, lang.Function) {
 	name := "length"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -281,6 +333,11 @@ func length() (string, lang.Function) {
 	return name, fn
 }
 
+// merge returns the function json.merge.
+// Merges multiple JSON objects into one (shallow merge).
+
+// merge returns the function json.merge.
+// Merges multiple JSON objects into one (shallow merge).
 func merge() (string, lang.Function) {
 	name := "merge"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -311,6 +368,11 @@ func merge() (string, lang.Function) {
 	return name, fn
 }
 
+// ttype returns the function json.type.
+// Determines the JSON type of data.
+
+// ttype returns the function json.type.
+// Determines the JSON type of data.
 func ttype() (string, lang.Function) {
 	name := "type"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -346,6 +408,7 @@ func ttype() (string, lang.Function) {
 	return name, fn
 }
 
+// jsonGetByPath returns the value at a path.
 func jsonGetByPath(data interface{}, path string) lang.Value {
 	if path == "" {
 		return convertJSONToValue(data)
@@ -372,6 +435,7 @@ func jsonGetByPath(data interface{}, path string) lang.Value {
 	return convertJSONToValue(current)
 }
 
+// jsonSetByPath replaces the value at a path.
 func jsonSetByPath(data interface{}, path string, value interface{}) interface{} {
 	if path == "" {
 		return value
@@ -380,6 +444,7 @@ func jsonSetByPath(data interface{}, path string, value interface{}) interface{}
 	return jsonSetByPathParts(data, parts, value)
 }
 
+// jsonSetByPathParts replaces the value at a path that was split.
 func jsonSetByPathParts(data interface{}, parts []string, value interface{}) interface{} {
 	if len(parts) == 0 {
 		return value
@@ -456,6 +521,7 @@ func jsonSetByPathParts(data interface{}, parts []string, value interface{}) int
 	return data
 }
 
+// jsonDeleteByPath removes the value at a path.
 func jsonDeleteByPath(data interface{}, path string) interface{} {
 	if path == "" {
 		return nil
@@ -492,6 +558,7 @@ func jsonDeleteByPath(data interface{}, path string) interface{} {
 	return jsonSetByPath(data, parentPath, parentJSON)
 }
 
+// convertJSONToValue converts a value of encoding/json to one of the language.
 func convertJSONToValue(v interface{}) lang.Value {
 	switch val := v.(type) {
 	case nil:
@@ -519,6 +586,7 @@ func convertJSONToValue(v interface{}) lang.Value {
 	}
 }
 
+// convertValueToJSON converts a value of the language to one for encoding/json.
 func convertValueToJSON(v lang.Value) interface{} {
 	switch val := v.(type) {
 	case nil:
@@ -546,6 +614,7 @@ func convertValueToJSON(v lang.Value) interface{} {
 	}
 }
 
+// jsonFunctions lists the functions of this library.
 var jsonFunctions = []func() (string, lang.Function){
 	parse,
 	sstring,
@@ -561,6 +630,7 @@ var jsonFunctions = []func() (string, lang.Function){
 	ttype,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range jsonFunctions {

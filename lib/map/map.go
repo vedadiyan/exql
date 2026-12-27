@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package maps provides the functions of the library map.
 package maps
 
 import (
@@ -26,6 +28,9 @@ import (
 )
 
 // Basic Map Operations
+
+// keys returns the function map.keys.
+// Returns all keys from a map as a sorted list.
 func keys() (string, lang.Function) {
 	name := "keys"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -52,6 +57,11 @@ func keys() (string, lang.Function) {
 	return name, fn
 }
 
+// values returns the function map.values.
+// Returns all values from a map in key-sorted order.
+
+// values returns the function map.values.
+// Returns all values from a map in key-sorted order.
 func values() (string, lang.Function) {
 	name := "values"
 	_, Keys := keys()
@@ -82,6 +92,11 @@ func values() (string, lang.Function) {
 	return name, fn
 }
 
+// size returns the function map.size.
+// Returns the number of key-value pairs in a map.
+
+// size returns the function map.size.
+// Returns the number of key-value pairs in a map.
 func size() (string, lang.Function) {
 	name := "size"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -97,6 +112,11 @@ func size() (string, lang.Function) {
 	return name, fn
 }
 
+// isEmpty returns the function map.isEmpty.
+// Checks if a map contains no key-value pairs.
+
+// isEmpty returns the function map.isEmpty.
+// Checks if a map contains no key-value pairs.
 func isEmpty() (string, lang.Function) {
 	name := "isEmpty"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -112,6 +132,11 @@ func isEmpty() (string, lang.Function) {
 	return name, fn
 }
 
+// has returns the function map.has.
+// Checks if a map contains a specific key.
+
+// has returns the function map.has.
+// Checks if a map contains a specific key.
 func has() (string, lang.Function) {
 	name := "has"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -134,6 +159,11 @@ func has() (string, lang.Function) {
 	return name, fn
 }
 
+// get returns the function map.get.
+// Retrieves a value for a specific key.
+
+// get returns the function map.get.
+// Retrieves a value for a specific key.
 func get() (string, lang.Function) {
 	name := "get"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -164,6 +194,11 @@ func get() (string, lang.Function) {
 	return name, fn
 }
 
+// set returns the function map.set.
+// Creates a new map with a key-value pair added or updated.
+
+// set returns the function map.set.
+// Creates a new map with a key-value pair added or updated.
 func set() (string, lang.Function) {
 	name := "set"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -194,6 +229,11 @@ func set() (string, lang.Function) {
 	return name, fn
 }
 
+// remove returns the function map.delete.
+// Creates a new map with a specific key removed.
+
+// remove returns the function map.delete.
+// Creates a new map with a specific key removed.
 func remove() (string, lang.Function) {
 	name := "delete"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -224,6 +264,11 @@ func remove() (string, lang.Function) {
 	return name, fn
 }
 
+// merge returns the function map.merge.
+// Combines multiple maps into one (shallow merge).
+
+// merge returns the function map.merge.
+// Combines multiple maps into one (shallow merge).
 func merge() (string, lang.Function) {
 	name := "merge"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -248,6 +293,11 @@ func merge() (string, lang.Function) {
 	return name, fn
 }
 
+// mergeDeep returns the function map.mergeDeep.
+// Performs deep merge of multiple maps, recursively merging nested objects.
+
+// mergeDeep returns the function map.mergeDeep.
+// Performs deep merge of multiple maps, recursively merging nested objects.
 func mergeDeep() (string, lang.Function) {
 	name := "mergeDeep"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -278,6 +328,7 @@ func mergeDeep() (string, lang.Function) {
 	return name, fn
 }
 
+// deepMergeMaps returns a map with the values of both maps. Nested maps are merged too.
 func deepMergeMaps(dest, src lang.MapValue) lang.MapValue {
 	for key, srcValue := range src {
 		if destValue, exists := dest[key]; exists {
@@ -295,6 +346,7 @@ func deepMergeMaps(dest, src lang.MapValue) lang.MapValue {
 	return dest
 }
 
+// deepCopyValue returns a copy of a value that shares nothing with it.
 func deepCopyValue(v lang.Value) lang.Value {
 	switch val := v.(type) {
 	case lang.MapValue:
@@ -315,6 +367,9 @@ func deepCopyValue(v lang.Value) lang.Value {
 }
 
 // Map Transformation
+
+// invert returns the function map.invert.
+// Creates a new map with keys and values swapped.
 func invert() (string, lang.Function) {
 	name := "invert"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -337,6 +392,11 @@ func invert() (string, lang.Function) {
 	return name, fn
 }
 
+// filter returns the function map.filter.
+// Creates a new map with null/falsy values removed.
+
+// filter returns the function map.filter.
+// Creates a new map with null/falsy values removed.
 func filter() (string, lang.Function) {
 	name := "filter"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -361,6 +421,11 @@ func filter() (string, lang.Function) {
 	return name, fn
 }
 
+// filterKeys returns the function map.filterKeys.
+// Creates a new map containing only specified keys.
+
+// filterKeys returns the function map.filterKeys.
+// Creates a new map containing only specified keys.
 func filterKeys() (string, lang.Function) {
 	name := "filterKeys"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -400,6 +465,11 @@ func filterKeys() (string, lang.Function) {
 	return name, fn
 }
 
+// omitKeys returns the function map.omitKeys.
+// Creates a new map excluding specified keys.
+
+// omitKeys returns the function map.omitKeys.
+// Creates a new map excluding specified keys.
 func omitKeys() (string, lang.Function) {
 	name := "omitKeys"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -439,6 +509,11 @@ func omitKeys() (string, lang.Function) {
 	return name, fn
 }
 
+// rename returns the function map.rename.
+// Creates a new map with keys renamed according to a mapping.
+
+// rename returns the function map.rename.
+// Creates a new map with keys renamed according to a mapping.
 func rename() (string, lang.Function) {
 	name := "rename"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -475,6 +550,9 @@ func rename() (string, lang.Function) {
 }
 
 // Map Conversion
+
+// toList returns the function map.toList.
+// Converts a map to a list of key-value pairs.
 func toList() (string, lang.Function) {
 	name := "toList"
 	_, Keys := keys()
@@ -506,6 +584,11 @@ func toList() (string, lang.Function) {
 	return name, fn
 }
 
+// fromList returns the function map.fromList.
+// Creates a map from a list of key-value pairs.
+
+// fromList returns the function map.fromList.
+// Creates a map from a list of key-value pairs.
 func fromList() (string, lang.Function) {
 	name := "fromList"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -541,6 +624,11 @@ func fromList() (string, lang.Function) {
 	return name, fn
 }
 
+// toQueryString returns the function map.toQueryString.
+// Converts a map to a URL query string.
+
+// toQueryString returns the function map.toQueryString.
+// Converts a map to a URL query string.
 func toQueryString() (string, lang.Function) {
 	name := "toQueryString"
 	_, Keys := keys()
@@ -589,6 +677,11 @@ func toQueryString() (string, lang.Function) {
 	return name, fn
 }
 
+// fromQueryString returns the function map.fromQueryString.
+// Parses a URL query string into a map.
+
+// fromQueryString returns the function map.fromQueryString.
+// Parses a URL query string into a map.
 func fromQueryString() (string, lang.Function) {
 	name := "fromQueryString"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -633,6 +726,9 @@ func fromQueryString() (string, lang.Function) {
 }
 
 // Map Path Operations (dot notation)
+
+// getPath returns the function map.getPath.
+// Retrieves a value using dot notation path.
 func getPath() (string, lang.Function) {
 	name := "getPath"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -679,6 +775,11 @@ func getPath() (string, lang.Function) {
 	return name, fn
 }
 
+// setPath returns the function map.setPath.
+// Sets a value using dot notation path, creating intermediate objects as needed.
+
+// setPath returns the function map.setPath.
+// Sets a value using dot notation path, creating intermediate objects as needed.
 func setPath() (string, lang.Function) {
 	name := "setPath"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -735,6 +836,11 @@ func setPath() (string, lang.Function) {
 	return name, fn
 }
 
+// hasPath returns the function map.hasPath.
+// Checks if a dot notation path exists in the map.
+
+// hasPath returns the function map.hasPath.
+// Checks if a dot notation path exists in the map.
 func hasPath() (string, lang.Function) {
 	name := "hasPath"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -775,6 +881,11 @@ func hasPath() (string, lang.Function) {
 	return name, fn
 }
 
+// deletePath returns the function map.deletePath.
+// Removes a value at a dot notation path.
+
+// deletePath returns the function map.deletePath.
+// Removes a value at a dot notation path.
 func deletePath() (string, lang.Function) {
 	name := "deletePath"
 	_, Delete := remove()
@@ -855,6 +966,7 @@ func valueToStringForMap(v lang.Value) string {
 	}
 }
 
+// isNullValueForMap returns whether a value is null.
 func isNullValueForMap(v lang.Value) bool {
 	switch val := v.(type) {
 	case lang.StringValue:
@@ -870,6 +982,7 @@ func isNullValueForMap(v lang.Value) bool {
 	}
 }
 
+// mapFunctions lists the functions of this library.
 var mapFunctions = []func() (string, lang.Function){
 	// Basic operations
 	keys,
@@ -905,6 +1018,7 @@ var mapFunctions = []func() (string, lang.Function){
 	deletePath,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range mapFunctions {

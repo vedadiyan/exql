@@ -20,6 +20,10 @@ import (
 	"strconv"
 )
 
+// tokenInvalid is a token that the grammar does not know.
+const tokenInvalid = 2
+
+// yyLex splits an expression into tokens and receives the result of the parser.
 type yyLex struct {
 	input  string
 	pos    int
@@ -27,6 +31,7 @@ type yyLex struct {
 	error  error
 }
 
+// Lex returns the next token, or 0 at the end.
 func (l *yyLex) Lex(lval *yySymType) int {
 	// Skip whitespace
 	for l.pos < len(l.input) && (isWhitespace(l.input[l.pos])) {
@@ -37,32 +42,27 @@ func (l *yyLex) Lex(lval *yySymType) int {
 		return 0 // EOF
 	}
 
-	// Check for keywords and operators
-	if matched, newPos := l.matchKeyword("and"); matched {
+	// Names and keywords
+	if isLetter(l.input[l.pos]) {
+		token, newPos := l.readIdentifier(lval)
 		l.pos = newPos
-		return AND
-	}
-	if matched, newPos := l.matchKeyword("or"); matched {
-		l.pos = newPos
-		return OR
-	}
-	if matched, newPos := l.matchKeyword("not"); matched {
-		l.pos = newPos
-		return NOT
-	}
-	if matched, newPos := l.matchKeyword("in"); matched {
-		l.pos = newPos
-		return IN
-	}
-	if matched, newPos := l.matchKeyword("true"); matched {
-		l.pos = newPos
-		lval.boolean = true
-		return BOOLEAN
-	}
-	if matched, newPos := l.matchKeyword("false"); matched {
-		l.pos = newPos
-		lval.boolean = false
-		return BOOLEAN
+		switch lval.str {
+		case "and":
+			return AND
+		case "or":
+			return OR
+		case "not":
+			return NOT
+		case "in":
+			return IN
+		case "true":
+			lval.boolean = true
+			return BOOLEAN
+		case "false":
+			lval.boolean = false
+			return BOOLEAN
+		}
+		return token
 	}
 
 	// Two-character operators
@@ -131,11 +131,13 @@ func (l *yyLex) Lex(lval *yySymType) int {
 			l.pos = newPos
 			return token
 		}
+		return l.invalid("text is not closed")
 	case '"':
 		if token, newPos := l.readDoubleQuotedString(lval); token != 0 {
 			l.pos = newPos
 			return token
 		}
+		return l.invalid("text is not closed")
 	case '?':
 		{
 			l.pos++
@@ -152,39 +154,22 @@ func (l *yyLex) Lex(lval *yySymType) int {
 				l.pos = newPos
 				return token
 			}
-		}
-		if (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == '_' {
-			if token, newPos := l.readIdentifier(lval); token != 0 {
-				l.pos = newPos
-				return token
-			}
+			return l.invalid("number is invalid")
 		}
 	}
-	return 0
+	return l.invalid("unknown character")
 }
 
-func (l *yyLex) matchKeyword(keyword string) (bool, int) {
-	if l.pos+len(keyword) > len(l.input) {
-		return false, l.pos
+// invalid stores an error for the current position. It returns a token that no
+// expression can contain. The end of the input would make the part before it valid.
+func (l *yyLex) invalid(message string) int {
+	if l.error == nil {
+		l.Error("syntax error: " + message)
 	}
-
-	if l.input[l.pos:l.pos+len(keyword)] == keyword {
-		// Check that it's not part of a larger identifier
-		nextPos := l.pos + len(keyword)
-		if nextPos < len(l.input) {
-			nextChar := l.input[nextPos]
-			if (nextChar >= 'a' && nextChar <= 'z') ||
-				(nextChar >= 'A' && nextChar <= 'Z') ||
-				(nextChar >= '0' && nextChar <= '9') ||
-				nextChar == '_' {
-				return false, l.pos
-			}
-		}
-		return true, l.pos + len(keyword)
-	}
-	return false, l.pos
+	return tokenInvalid
 }
 
+// readSingleQuotedString reads a text in single quotes.
 func (l *yyLex) readSingleQuotedString(lval *yySymType) (int, int) {
 	start := l.pos + 1 // Skip opening quote
 	pos := start
@@ -202,6 +187,7 @@ func (l *yyLex) readSingleQuotedString(lval *yySymType) (int, int) {
 	return 0, l.pos // Error - unclosed string
 }
 
+// readDoubleQuotedString reads a text in double quotes.
 func (l *yyLex) readDoubleQuotedString(lval *yySymType) (int, int) {
 	start := l.pos + 1 // Skip opening quote
 	pos := start
@@ -219,6 +205,7 @@ func (l *yyLex) readDoubleQuotedString(lval *yySymType) (int, int) {
 	return 0, l.pos // Error - unclosed string
 }
 
+// readNumber reads a number.
 func (l *yyLex) readNumber(lval *yySymType) (int, int) {
 	start := l.pos
 	pos := l.pos
@@ -226,19 +213,23 @@ func (l *yyLex) readNumber(lval *yySymType) (int, int) {
 		pos++
 	}
 	if pos > start {
-		num, _ := strconv.ParseFloat(l.input[start:pos], 64)
+		num, err := strconv.ParseFloat(l.input[start:pos], 64)
+		if err != nil {
+			return 0, l.pos
+		}
 		lval.num = num
 		return NUMBER, pos
 	}
 	return 0, l.pos
 }
 
+// readIdentifier reads a name or a keyword.
 func (l *yyLex) readIdentifier(lval *yySymType) (int, int) {
 	start := l.pos
 	pos := l.pos
 	for pos < len(l.input) {
 		ch := l.input[pos]
-		if !((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '_') {
+		if !isLetter(ch) && (ch < '0' || ch > '9') {
 			break
 		}
 		pos++
@@ -250,11 +241,22 @@ func (l *yyLex) readIdentifier(lval *yySymType) (int, int) {
 	return 0, l.pos
 }
 
+// isLetter returns whether a name can start with ch.
+func isLetter(ch byte) bool {
+	return ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch == '_'
+}
+
+// isWhitespace returns whether ch separates tokens.
 func isWhitespace(ch byte) bool {
 	return ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r'
 }
 
+// Error stores the first error with its position.
 func (l *yyLex) Error(s string) {
+	if l.error != nil {
+		return
+	}
+
 	// Find the current token or problematic area
 	start := l.pos
 	end := l.pos

@@ -190,11 +190,11 @@ func TestEval(t *testing.T) {
 			false,
 		},
 		{
-			"undefined function returns false",
+			"undefined function",
 			"undefined_func(1, 2)",
 			nil,
-			lang.BoolValue(false),
-			false,
+			nil,
+			true,
 		},
 		{
 			"complex expression",

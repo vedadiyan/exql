@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package url provides the functions of the library url.
 package url
 
 import (
@@ -25,6 +27,11 @@ import (
 	"github.com/vedadiyan/exql/lib"
 )
 
+// parse returns the function url.parse.
+// Parses a URL string into its component parts.
+
+// parse returns the function url.parse.
+// Parses a URL string into its component parts.
 func parse() (string, lang.Function) {
 	name := "parse"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -60,6 +67,11 @@ func parse() (string, lang.Function) {
 	return name, fn
 }
 
+// urlEncode returns the function url.encode.
+// URL-encodes a string for safe use in URLs.
+
+// urlEncode returns the function url.encode.
+// URL-encodes a string for safe use in URLs.
 func urlEncode() (string, lang.Function) {
 	name := "encode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -75,6 +87,11 @@ func urlEncode() (string, lang.Function) {
 	return name, fn
 }
 
+// urlDecode returns the function url.decode.
+// URL-decodes a string from URL encoding.
+
+// urlDecode returns the function url.decode.
+// URL-decodes a string from URL encoding.
 func urlDecode() (string, lang.Function) {
 	name := "decode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -94,6 +111,11 @@ func urlDecode() (string, lang.Function) {
 	return name, fn
 }
 
+// urlHost returns the function url.host.
+// Extracts the hostname from a URL (without port).
+
+// urlHost returns the function url.host.
+// Extracts the hostname from a URL (without port).
 func urlHost() (string, lang.Function) {
 	name := "host"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -117,6 +139,11 @@ func urlHost() (string, lang.Function) {
 	return name, fn
 }
 
+// port returns the function url.port.
+// Extracts the port number from a URL.
+
+// port returns the function url.port.
+// Extracts the port number from a URL.
 func port() (string, lang.Function) {
 	name := "port"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -156,6 +183,11 @@ func port() (string, lang.Function) {
 	return name, fn
 }
 
+// path returns the function url.path.
+// Extracts the path component from a URL.
+
+// path returns the function url.path.
+// Extracts the path component from a URL.
 func path() (string, lang.Function) {
 	name := "path"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -175,6 +207,11 @@ func path() (string, lang.Function) {
 	return name, fn
 }
 
+// query returns the function url.query.
+// Extracts and parses query parameters from a URL.
+
+// query returns the function url.query.
+// Extracts and parses query parameters from a URL.
 func query() (string, lang.Function) {
 	name := "query"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -207,6 +244,11 @@ func query() (string, lang.Function) {
 	return name, fn
 }
 
+// queryParam returns the function url.query_param.
+// Extracts a specific query parameter value.
+
+// queryParam returns the function url.query_param.
+// Extracts a specific query parameter value.
 func queryParam() (string, lang.Function) {
 	name := "query_param"
 	_, query := query()
@@ -231,6 +273,11 @@ func queryParam() (string, lang.Function) {
 	return name, fn
 }
 
+// fragment returns the function url.fragment.
+// Extracts the fragment (hash) component from a URL.
+
+// fragment returns the function url.fragment.
+// Extracts the fragment (hash) component from a URL.
 func fragment() (string, lang.Function) {
 	name := "fragment"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -250,6 +297,11 @@ func fragment() (string, lang.Function) {
 	return name, fn
 }
 
+// scheme returns the function url.scheme.
+// Extracts the scheme/protocol from a URL.
+
+// scheme returns the function url.scheme.
+// Extracts the scheme/protocol from a URL.
 func scheme() (string, lang.Function) {
 	name := "scheme"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -269,6 +321,11 @@ func scheme() (string, lang.Function) {
 	return name, fn
 }
 
+// user returns the function url.user.
+// Extracts the username from a URL's user info.
+
+// user returns the function url.user.
+// Extracts the username from a URL's user info.
 func user() (string, lang.Function) {
 	name := "user"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -288,6 +345,11 @@ func user() (string, lang.Function) {
 	return name, fn
 }
 
+// build returns the function url.build.
+// Constructs a URL from component parts.
+
+// build returns the function url.build.
+// Constructs a URL from component parts.
 func build() (string, lang.Function) {
 	name := "build"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -377,6 +439,11 @@ func build() (string, lang.Function) {
 	return name, fn
 }
 
+// join returns the function url.join.
+// Joins a base URL with additional path segments.
+
+// join returns the function url.join.
+// Joins a base URL with additional path segments.
 func join() (string, lang.Function) {
 	name := "join"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -409,6 +476,11 @@ func join() (string, lang.Function) {
 	return name, fn
 }
 
+// isAbsolute returns the function url.is_absolute.
+// Checks if a URL is absolute (has scheme).
+
+// isAbsolute returns the function url.is_absolute.
+// Checks if a URL is absolute (has scheme).
 func isAbsolute() (string, lang.Function) {
 	name := "is_absolute"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -431,6 +503,11 @@ func isAbsolute() (string, lang.Function) {
 	return name, fn
 }
 
+// pathSegments returns the function url.path_segments.
+// Splits a URL path into individual segments.
+
+// pathSegments returns the function url.path_segments.
+// Splits a URL path into individual segments.
 func pathSegments() (string, lang.Function) {
 	name := "path_segments"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -472,6 +549,11 @@ func pathSegments() (string, lang.Function) {
 	return name, fn
 }
 
+// queryString returns the function url.query_string.
+// Converts a map of parameters to a query string.
+
+// queryString returns the function url.query_string.
+// Converts a map of parameters to a query string.
 func queryString() (string, lang.Function) {
 	name := "query_string"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -509,6 +591,11 @@ func queryString() (string, lang.Function) {
 	return name, fn
 }
 
+// clean returns the function url.clean.
+// Cleans and normalizes a URL path by resolving . and .. segments.
+
+// clean returns the function url.clean.
+// Cleans and normalizes a URL path by resolving . and .. segments.
 func clean() (string, lang.Function) {
 	name := "clean"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -532,6 +619,7 @@ func clean() (string, lang.Function) {
 	return name, fn
 }
 
+// getUserInfo returns the user name and the password of a URL.
 func getUserInfo(userInfo *url.Userinfo) string {
 	if userInfo == nil {
 		return ""
@@ -539,6 +627,7 @@ func getUserInfo(userInfo *url.Userinfo) string {
 	return userInfo.Username()
 }
 
+// cleanpath returns the simplest form of a path.
 func cleanpath(path string) string {
 	if path == "" {
 		return "/"
@@ -573,6 +662,7 @@ func cleanpath(path string) string {
 	return result
 }
 
+// functions lists the functions of this library.
 var functions = []func() (string, lang.Function){
 	parse,
 	urlEncode,
@@ -593,6 +683,7 @@ var functions = []func() (string, lang.Function){
 	clean,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range functions {

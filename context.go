@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package exql evaluates expressions, for example as rules in a configuration.
 package exql
 
 import (
@@ -29,25 +31,30 @@ import (
 	"github.com/vedadiyan/exql/lib/util"
 )
 
+// DefaultContext is a Context with variables and functions in maps.
 type DefaultContext struct {
 	values map[string]lang.Value
 	funcs  map[string]lang.Function
 }
 
+// DefaultContextOption configures a DefaultContext.
 type DefaultContextOption func(*DefaultContext)
 
+// WithFunctions sets the functions that do not belong to a library.
 func WithFunctions(funcs map[string]lang.Function) DefaultContextOption {
 	return func(dc *DefaultContext) {
 		dc.funcs = funcs
 	}
 }
 
+// WithBuiltInLibrary adds the libraries of Exports.
 func WithBuiltInLibrary() DefaultContextOption {
 	return func(dc *DefaultContext) {
 		dc.values = Exports()
 	}
 }
 
+// NewDefaultContext returns a context for an evaluation.
 func NewDefaultContext(opts ...DefaultContextOption) *DefaultContext {
 	out := new(DefaultContext)
 
@@ -65,20 +72,27 @@ func NewDefaultContext(opts ...DefaultContextOption) *DefaultContext {
 	return out
 }
 
+// SetVariable sets a variable. It must not be used during an evaluation.
 func (c *DefaultContext) SetVariable(name string, value lang.Value) {
 	c.values[name] = value
 }
+
+// SetFunction sets a function. It must not be used during an evaluation.
 func (c *DefaultContext) SetFunction(name string, function lang.Function) {
 	c.funcs[name] = function
 }
 
+// GetVariable returns a variable, or nil.
 func (c *DefaultContext) GetVariable(name string) lang.Value {
 	return c.values[name]
 }
+
+// GetFunction returns a function, or nil.
 func (c *DefaultContext) GetFunction(name string) lang.Function {
 	return c.funcs[name]
 }
 
+// Exports returns the libraries by their names.
 func Exports() map[string]lang.Value {
 	return map[string]lang.Value{
 		"crypt":  NewDefaultContext(WithFunctions(crypt.Export())),

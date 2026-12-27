@@ -61,11 +61,16 @@ Retrieves a specific query parameter value.
 ## Client Information Functions
 
 ### `ip(context)`
-Retrieves the client IP address, checking various headers and context fields.
+Retrieves the IP address of the other end of the connection, without the port. Behind a proxy, this is the address of the proxy.
 - **Parameters:** `context` (map) - The HTTP request context
 - **Returns:** IP address as string
-- **Checks:** `X-Forwarded-For`, `X-Real-IP` headers and context IP fields
 - **Example:** `ip(ctx)` → `"192.168.1.100"`
+
+### `forwardedFor(context)`
+Retrieves the addresses in `X-Forwarded-For`. Every client can set this header, so only the addresses that a known proxy has added at the end can be trusted.
+- **Parameters:** `context` (map) - The HTTP request context
+- **Returns:** List of addresses
+- **Example:** `forwardedFor(ctx)` → `["192.168.1.1", "10.0.0.1"]`
 
 ### `userAgent(context)`
 Retrieves the User-Agent header from the request.
@@ -160,14 +165,7 @@ The HTTP context is expected to be a map containing request information with key
 
 ### Header Handling
 - Header names are case-insensitive when retrieving
-- Multiple values in headers like `X-Forwarded-For` are handled by taking the first value
 - Missing headers return empty strings or null values
-
-### IP Address Resolution
-The `ip()` function checks multiple sources in order:
-1. Context fields: `remote_ip`, `client_ip`, `x_forwarded_for`, `x_real_ip`, `ip`
-2. HTTP headers: `X-Forwarded-For`, `X-Real-IP`
-3. For comma-separated values, returns the first IP address
 
 ### Cookie Parsing
 Cookies are parsed from the `Cookie` header, handling multiple cookies separated by semicolons.

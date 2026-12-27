@@ -349,10 +349,10 @@ func TestIndexAccessNode(t *testing.T) {
 			false,
 		},
 		{
-			"list each index",
+			"list index as a number of Go",
 			ListValue{NumberValue(1), NumberValue(2), NumberValue(3)},
-			EachValue(0),
-			ListValue{NumberValue(1), NumberValue(2), NumberValue(3)},
+			0,
+			NumberValue(1),
 			false,
 		},
 	}
@@ -456,8 +456,8 @@ func TestFunctionCallNode(t *testing.T) {
 			"undefined function",
 			"undefined",
 			[]Value{NumberValue(1)},
-			BoolValue(false),
-			false,
+			nil,
+			true,
 		},
 	}
 
@@ -694,9 +694,9 @@ func TestCompare(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			result := compare(tt.a, tt.b)
-			if result != tt.expected {
-				t.Errorf("expected %v, got %v", tt.expected, result)
+			result, err := compare(tt.a, tt.b)
+			if err != nil || result != tt.expected {
+				t.Errorf("expected %v, got %v, %v", tt.expected, result, err)
 			}
 		})
 	}

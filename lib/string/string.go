@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package string provides the functions of the library string.
 package string
 
 import (
@@ -27,6 +29,11 @@ import (
 	"github.com/vedadiyan/exql/lib"
 )
 
+// length returns the function string.len.
+// Returns the number of Unicode characters in a string.
+
+// length returns the function string.len.
+// Returns the number of Unicode characters in a string.
 func length() (string, lang.Function) {
 	name := "len"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -42,6 +49,11 @@ func length() (string, lang.Function) {
 	return name, fn
 }
 
+// size returns the function string.size.
+// Returns the number of bytes in a string.
+
+// size returns the function string.size.
+// Returns the number of bytes in a string.
 func size() (string, lang.Function) {
 	name := "size"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -57,6 +69,11 @@ func size() (string, lang.Function) {
 	return name, fn
 }
 
+// voncat returns the function string.concat.
+// Concatenates multiple strings together.
+
+// voncat returns the function string.concat.
+// Concatenates multiple strings together.
 func voncat() (string, lang.Function) {
 	name := "concat"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -73,6 +90,11 @@ func voncat() (string, lang.Function) {
 	return name, fn
 }
 
+// repeat returns the function string.repeat.
+// Repeats a string a specified number of times.
+
+// repeat returns the function string.repeat.
+// Repeats a string a specified number of times.
 func repeat() (string, lang.Function) {
 	name := "repeat"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -96,6 +118,11 @@ func repeat() (string, lang.Function) {
 	return name, fn
 }
 
+// reverse returns the function string.reverse.
+// Reverses the order of characters in a string.
+
+// reverse returns the function string.reverse.
+// Reverses the order of characters in a string.
 func reverse() (string, lang.Function) {
 	name := "reverse"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -115,6 +142,11 @@ func reverse() (string, lang.Function) {
 	return name, fn
 }
 
+// toUpper returns the function string.upper.
+// Converts a string to uppercase.
+
+// toUpper returns the function string.upper.
+// Converts a string to uppercase.
 func toUpper() (string, lang.Function) {
 	name := "upper"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -130,6 +162,11 @@ func toUpper() (string, lang.Function) {
 	return name, fn
 }
 
+// toLower returns the function string.lower.
+// Converts a string to lowercase.
+
+// toLower returns the function string.lower.
+// Converts a string to lowercase.
 func toLower() (string, lang.Function) {
 	name := "lower"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -145,6 +182,11 @@ func toLower() (string, lang.Function) {
 	return name, fn
 }
 
+// title returns the function string.title.
+// Converts a string to title case (first letter of each word capitalized).
+
+// title returns the function string.title.
+// Converts a string to title case (first letter of each word capitalized).
 func title() (string, lang.Function) {
 	name := "title"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -160,6 +202,11 @@ func title() (string, lang.Function) {
 	return name, fn
 }
 
+// capitalize returns the function string.capitalize.
+// Capitalizes the first letter and lowercases the rest.
+
+// capitalize returns the function string.capitalize.
+// Capitalizes the first letter and lowercases the rest.
 func capitalize() (string, lang.Function) {
 	name := "capitalize"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -184,6 +231,11 @@ func capitalize() (string, lang.Function) {
 	return name, fn
 }
 
+// swapCase returns the function string.swapCase.
+// Swaps the case of each character.
+
+// swapCase returns the function string.swapCase.
+// Swaps the case of each character.
 func swapCase() (string, lang.Function) {
 	name := "swapCase"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -207,6 +259,11 @@ func swapCase() (string, lang.Function) {
 	return name, fn
 }
 
+// trim returns the function string.trim.
+// Removes whitespace or specified characters from both ends.
+
+// trim returns the function string.trim.
+// Removes whitespace or specified characters from both ends.
 func trim() (string, lang.Function) {
 	name := "trim"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -229,6 +286,11 @@ func trim() (string, lang.Function) {
 	return name, fn
 }
 
+// trimLeft returns the function string.trimLeft.
+// Removes whitespace or specified characters from the left end.
+
+// trimLeft returns the function string.trimLeft.
+// Removes whitespace or specified characters from the left end.
 func trimLeft() (string, lang.Function) {
 	name := "trimLeft"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -251,6 +313,11 @@ func trimLeft() (string, lang.Function) {
 	return name, fn
 }
 
+// trimRight returns the function string.trimRight.
+// Removes whitespace or specified characters from the right end.
+
+// trimRight returns the function string.trimRight.
+// Removes whitespace or specified characters from the right end.
 func trimRight() (string, lang.Function) {
 	name := "trimRight"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -273,6 +340,11 @@ func trimRight() (string, lang.Function) {
 	return name, fn
 }
 
+// padLeft returns the function string.padLeft.
+// Pads a string on the left to reach a target length.
+
+// padLeft returns the function string.padLeft.
+// Pads a string on the left to reach a target length.
 func padLeft() (string, lang.Function) {
 	name := "padLeft"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -313,6 +385,11 @@ func padLeft() (string, lang.Function) {
 	return name, fn
 }
 
+// padRight returns the function string.padRight.
+// Pads a string on the right to reach a target length.
+
+// padRight returns the function string.padRight.
+// Pads a string on the right to reach a target length.
 func padRight() (string, lang.Function) {
 	name := "padRight"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -353,6 +430,11 @@ func padRight() (string, lang.Function) {
 	return name, fn
 }
 
+// padCenter returns the function string.padCenter.
+// Centers a string by padding both sides to reach a target length.
+
+// padCenter returns the function string.padCenter.
+// Centers a string by padding both sides to reach a target length.
 func padCenter() (string, lang.Function) {
 	name := "padCenter"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -398,6 +480,11 @@ func padCenter() (string, lang.Function) {
 	return name, fn
 }
 
+// substr returns the function string.substr.
+// Extracts a substring starting at a position.
+
+// substr returns the function string.substr.
+// Extracts a substring starting at a position.
 func substr() (string, lang.Function) {
 	name := "substr"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -447,6 +534,11 @@ func substr() (string, lang.Function) {
 	return name, fn
 }
 
+// left returns the function string.left.
+// Gets the leftmost N characters.
+
+// left returns the function string.left.
+// Gets the leftmost N characters.
 func left() (string, lang.Function) {
 	name := "left"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -477,6 +569,11 @@ func left() (string, lang.Function) {
 	return name, fn
 }
 
+// right returns the function string.right.
+// Gets the rightmost N characters.
+
+// right returns the function string.right.
+// Gets the rightmost N characters.
 func right() (string, lang.Function) {
 	name := "right"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -507,6 +604,11 @@ func right() (string, lang.Function) {
 	return name, fn
 }
 
+// contains returns the function string.contains.
+// Checks if a string contains a substring.
+
+// contains returns the function string.contains.
+// Checks if a string contains a substring.
 func contains() (string, lang.Function) {
 	name := "contains"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -526,6 +628,11 @@ func contains() (string, lang.Function) {
 	return name, fn
 }
 
+// startsWith returns the function string.startswith.
+// Checks if a string starts with a prefix.
+
+// startsWith returns the function string.startswith.
+// Checks if a string starts with a prefix.
 func startsWith() (string, lang.Function) {
 	name := "startswith"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -545,6 +652,11 @@ func startsWith() (string, lang.Function) {
 	return name, fn
 }
 
+// endsWith returns the function string.endswith.
+// Checks if a string ends with a suffix.
+
+// endsWith returns the function string.endswith.
+// Checks if a string ends with a suffix.
 func endsWith() (string, lang.Function) {
 	name := "endswith"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -564,6 +676,11 @@ func endsWith() (string, lang.Function) {
 	return name, fn
 }
 
+// indexOf returns the function string.indexof.
+// Finds the first index of a substring.
+
+// indexOf returns the function string.indexof.
+// Finds the first index of a substring.
 func indexOf() (string, lang.Function) {
 	name := "indexof"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -607,6 +724,11 @@ func indexOf() (string, lang.Function) {
 	return name, fn
 }
 
+// lastIndexOf returns the function string.lastIndexOf.
+// Finds the last index of a substring.
+
+// lastIndexOf returns the function string.lastIndexOf.
+// Finds the last index of a substring.
 func lastIndexOf() (string, lang.Function) {
 	name := "lastIndexOf"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -634,6 +756,11 @@ func lastIndexOf() (string, lang.Function) {
 	return name, fn
 }
 
+// replace returns the function string.replace.
+// Replaces occurrences of a substring.
+
+// replace returns the function string.replace.
+// Replaces occurrences of a substring.
 func replace() (string, lang.Function) {
 	name := "replace"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -667,6 +794,11 @@ func replace() (string, lang.Function) {
 	return name, fn
 }
 
+// replaceAll returns the function string.replaceAll.
+// Replaces all occurrences of a substring.
+
+// replaceAll returns the function string.replaceAll.
+// Replaces all occurrences of a substring.
 func replaceAll() (string, lang.Function) {
 	name := "replaceAll"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -690,6 +822,11 @@ func replaceAll() (string, lang.Function) {
 	return name, fn
 }
 
+// split returns the function string.split.
+// Splits a string into an array by a separator.
+
+// split returns the function string.split.
+// Splits a string into an array by a separator.
 func split() (string, lang.Function) {
 	name := "split"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -730,6 +867,11 @@ func split() (string, lang.Function) {
 	return name, fn
 }
 
+// join returns the function string.join.
+// Joins an array of strings with a separator.
+
+// join returns the function string.join.
+// Joins an array of strings with a separator.
 func join() (string, lang.Function) {
 	name := "join"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -758,6 +900,11 @@ func join() (string, lang.Function) {
 	return name, fn
 }
 
+// lines returns the function string.lines.
+// Splits a string into lines.
+
+// lines returns the function string.lines.
+// Splits a string into lines.
 func lines() (string, lang.Function) {
 	name := "lines"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -778,6 +925,11 @@ func lines() (string, lang.Function) {
 	return name, fn
 }
 
+// fields returns the function string.fields.
+// Splits a string by whitespace into words.
+
+// fields returns the function string.fields.
+// Splits a string by whitespace into words.
 func fields() (string, lang.Function) {
 	name := "fields"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -798,6 +950,11 @@ func fields() (string, lang.Function) {
 	return name, fn
 }
 
+// match returns the function string.match.
+// Tests if a string matches a regular expression pattern.
+
+// match returns the function string.match.
+// Tests if a string matches a regular expression pattern.
 func match() (string, lang.Function) {
 	name := "match"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -822,6 +979,11 @@ func match() (string, lang.Function) {
 	return name, fn
 }
 
+// findAll returns the function string.findAll.
+// Finds all matches of a regular expression pattern.
+
+// findAll returns the function string.findAll.
+// Finds all matches of a regular expression pattern.
 func findAll() (string, lang.Function) {
 	name := "findAll"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -861,6 +1023,11 @@ func findAll() (string, lang.Function) {
 	return name, fn
 }
 
+// replaceRegex returns the function string.replaceRegex.
+// Replaces text matching a regular expression pattern.
+
+// replaceRegex returns the function string.replaceRegex.
+// Replaces text matching a regular expression pattern.
 func replaceRegex() (string, lang.Function) {
 	name := "replaceRegex"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -890,6 +1057,11 @@ func replaceRegex() (string, lang.Function) {
 	return name, fn
 }
 
+// charAt returns the function string.charAt.
+// Gets the character at a specific index.
+
+// charAt returns the function string.charAt.
+// Gets the character at a specific index.
 func charAt() (string, lang.Function) {
 	name := "charAt"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -916,6 +1088,11 @@ func charAt() (string, lang.Function) {
 	return name, fn
 }
 
+// charCode returns the function string.charCode.
+// Gets the Unicode code point of a character at an index.
+
+// charCode returns the function string.charCode.
+// Gets the Unicode code point of a character at an index.
 func charCode() (string, lang.Function) {
 	name := "charCode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -942,6 +1119,11 @@ func charCode() (string, lang.Function) {
 	return name, fn
 }
 
+// fromCharCode returns the function string.fromCharCode.
+// Creates a string from Unicode code points.
+
+// fromCharCode returns the function string.fromCharCode.
+// Creates a string from Unicode code points.
 func fromCharCode() (string, lang.Function) {
 	name := "fromCharCode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -964,6 +1146,11 @@ func fromCharCode() (string, lang.Function) {
 	return name, fn
 }
 
+// isEmpty returns the function string.isEmpty.
+// Checks if a string is empty or contains only whitespace.
+
+// isEmpty returns the function string.isEmpty.
+// Checks if a string is empty or contains only whitespace.
 func isEmpty() (string, lang.Function) {
 	name := "isEmpty"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -979,6 +1166,11 @@ func isEmpty() (string, lang.Function) {
 	return name, fn
 }
 
+// isNumeric returns the function string.isNumeric.
+// Checks if a string represents a valid number.
+
+// isNumeric returns the function string.isNumeric.
+// Checks if a string represents a valid number.
 func isNumeric() (string, lang.Function) {
 	name := "isNumeric"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -995,6 +1187,11 @@ func isNumeric() (string, lang.Function) {
 	return name, fn
 }
 
+// isAlpha returns the function string.isAlpha.
+// Checks if a string contains only alphabetic characters.
+
+// isAlpha returns the function string.isAlpha.
+// Checks if a string contains only alphabetic characters.
 func isAlpha() (string, lang.Function) {
 	name := "isAlpha"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -1020,6 +1217,11 @@ func isAlpha() (string, lang.Function) {
 	return name, fn
 }
 
+// isAlphaNumeric returns the function string.isAlphanumeric.
+// Checks if a string contains only alphanumeric characters.
+
+// isAlphaNumeric returns the function string.isAlphanumeric.
+// Checks if a string contains only alphanumeric characters.
 func isAlphaNumeric() (string, lang.Function) {
 	name := "isAlphanumeric"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -1045,6 +1247,11 @@ func isAlphaNumeric() (string, lang.Function) {
 	return name, fn
 }
 
+// isSpace returns the function string.isSpace.
+// Checks if a string contains only whitespace characters.
+
+// isSpace returns the function string.isSpace.
+// Checks if a string contains only whitespace characters.
 func isSpace() (string, lang.Function) {
 	name := "isSpace"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -1070,6 +1277,11 @@ func isSpace() (string, lang.Function) {
 	return name, fn
 }
 
+// toStr returns the function string.toString.
+// Converts a value to its string representation.
+
+// toStr returns the function string.toString.
+// Converts a value to its string representation.
 func toStr() (string, lang.Function) {
 	name := "toString"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -1085,6 +1297,11 @@ func toStr() (string, lang.Function) {
 	return name, fn
 }
 
+// toNumber returns the function string.toNumber.
+// Converts a string to a number.
+
+// toNumber returns the function string.toNumber.
+// Converts a string to a number.
 func toNumber() (string, lang.Function) {
 	name := "toNumber"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -1103,6 +1320,7 @@ func toNumber() (string, lang.Function) {
 	return name, fn
 }
 
+// stringFunctions lists the functions of this library.
 var stringFunctions = []func() (string, lang.Function){
 
 	length,
@@ -1159,6 +1377,7 @@ var stringFunctions = []func() (string, lang.Function){
 	toNumber,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range stringFunctions {

@@ -295,34 +295,29 @@ func TestMultipleTokens(t *testing.T) {
 	}
 }
 
-func TestMatchKeyword(t *testing.T) {
+func TestKeywordPositions(t *testing.T) {
 	tests := []struct {
-		name     string
 		input    string
-		keyword  string
 		position int
-		expected bool
+		expected int
 		newPos   int
 	}{
-		{"exact match", "and", "and", 0, true, 3},
-		{"keyword at start", "and something", "and", 0, true, 3},
-		{"keyword not at boundary", "android", "and", 0, false, 0},
-		{"keyword at end", "test and", "and", 5, true, 8},
-		{"no match", "hello", "and", 0, false, 0},
-		{"partial match", "an", "and", 0, false, 0},
-		{"beyond input", "test", "testing", 0, false, 0},
+		{"and", 0, AND, 3},
+		{"and something", 0, AND, 3},
+		{"android", 0, IDENTIFIER, 7},
+		{"and_x", 0, IDENTIFIER, 5},
+		{"test and", 5, AND, 8},
+		{"hello", 0, IDENTIFIER, 5},
+		{"an", 0, IDENTIFIER, 2},
+		{"in(", 0, IN, 2},
 	}
 
 	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+		t.Run(tt.input, func(t *testing.T) {
 			lexer := &yyLex{input: tt.input, pos: tt.position}
-			matched, newPos := lexer.matchKeyword(tt.keyword)
-
-			if matched != tt.expected {
-				t.Errorf("expected match %v, got %v", tt.expected, matched)
-			}
-			if newPos != tt.newPos {
-				t.Errorf("expected new position %d, got %d", tt.newPos, newPos)
+			var lval yySymType
+			if token := lexer.Lex(&lval); token != tt.expected || lexer.pos != tt.newPos {
+				t.Errorf("expected %d at %d, got %d at %d", tt.expected, tt.newPos, token, lexer.pos)
 			}
 		})
 	}
@@ -591,9 +586,9 @@ func TestUnknownCharacter(t *testing.T) {
 			var lval yySymType
 			token := lexer.Lex(&lval)
 
-			// Unknown characters should return 0 (EOF/error)
-			if token != 0 {
-				t.Errorf("expected token 0 for unknown character, got %d", token)
+			// 0 would be the end of the input, and everything after it would be ignored.
+			if token != tokenInvalid || lexer.error == nil {
+				t.Errorf("expected an invalid token for unknown character, got %d, %v", token, lexer.error)
 			}
 		})
 	}

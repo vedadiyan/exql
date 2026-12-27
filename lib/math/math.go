@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Package math provides the functions of the library math.
 package math
 
 import (
@@ -27,6 +29,11 @@ import (
 	"github.com/vedadiyan/exql/lib"
 )
 
+// Abs returns the function math.abs.
+// Returns the absolute value of a number.
+
+// Abs returns the function math.abs.
+// Returns the absolute value of a number.
 func Abs() (string, lang.Function) {
 	name := "abs"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -42,6 +49,11 @@ func Abs() (string, lang.Function) {
 	return name, fn
 }
 
+// Sign returns the function math.sign.
+// Returns the sign of a number.
+
+// Sign returns the function math.sign.
+// Returns the sign of a number.
 func Sign() (string, lang.Function) {
 	name := "sign"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -62,6 +74,11 @@ func Sign() (string, lang.Function) {
 	return name, fn
 }
 
+// Max returns the function math.max.
+// Returns the largest of the given numbers.
+
+// Max returns the function math.max.
+// Returns the largest of the given numbers.
 func Max() (string, lang.Function) {
 	name := "max"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -86,6 +103,11 @@ func Max() (string, lang.Function) {
 	return name, fn
 }
 
+// Min returns the function math.min.
+// Returns the smallest of the given numbers.
+
+// Min returns the function math.min.
+// Returns the smallest of the given numbers.
 func Min() (string, lang.Function) {
 	name := "min"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -110,6 +132,11 @@ func Min() (string, lang.Function) {
 	return name, fn
 }
 
+// Clamp returns the function math.clamp.
+// Constrains a value within a range.
+
+// Clamp returns the function math.clamp.
+// Constrains a value within a range.
 func Clamp() (string, lang.Function) {
 	name := "clamp"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -139,6 +166,11 @@ func Clamp() (string, lang.Function) {
 	return name, fn
 }
 
+// Ceil returns the function math.ceil.
+// Rounds a number up to the nearest integer.
+
+// Ceil returns the function math.ceil.
+// Rounds a number up to the nearest integer.
 func Ceil() (string, lang.Function) {
 	name := "ceil"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -154,6 +186,11 @@ func Ceil() (string, lang.Function) {
 	return name, fn
 }
 
+// Floor returns the function math.floor.
+// Rounds a number down to the nearest integer.
+
+// Floor returns the function math.floor.
+// Rounds a number down to the nearest integer.
 func Floor() (string, lang.Function) {
 	name := "floor"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -169,6 +206,11 @@ func Floor() (string, lang.Function) {
 	return name, fn
 }
 
+// Round returns the function math.round.
+// Rounds a number to the nearest integer or specified decimal places.
+
+// Round returns the function math.round.
+// Rounds a number to the nearest integer or specified decimal places.
 func Round() (string, lang.Function) {
 	name := "round"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -196,6 +238,11 @@ func Round() (string, lang.Function) {
 	return name, fn
 }
 
+// Trunc returns the function math.trunc.
+// Truncates the decimal part of a number.
+
+// Trunc returns the function math.trunc.
+// Truncates the decimal part of a number.
 func Trunc() (string, lang.Function) {
 	name := "trunc"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -211,6 +258,11 @@ func Trunc() (string, lang.Function) {
 	return name, fn
 }
 
+// Pow returns the function math.pow.
+// Raises a number to a power.
+
+// Pow returns the function math.pow.
+// Raises a number to a power.
 func Pow() (string, lang.Function) {
 	name := "pow"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -230,6 +282,11 @@ func Pow() (string, lang.Function) {
 	return name, fn
 }
 
+// Sqrt returns the function math.sqrt.
+// Returns the square root of a number.
+
+// Sqrt returns the function math.sqrt.
+// Returns the square root of a number.
 func Sqrt() (string, lang.Function) {
 	name := "sqrt"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -248,6 +305,11 @@ func Sqrt() (string, lang.Function) {
 	return name, fn
 }
 
+// Cbrt returns the function math.cbrt.
+// Returns the cube root of a number.
+
+// Cbrt returns the function math.cbrt.
+// Returns the cube root of a number.
 func Cbrt() (string, lang.Function) {
 	name := "cbrt"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -263,6 +325,11 @@ func Cbrt() (string, lang.Function) {
 	return name, fn
 }
 
+// Exp returns the function math.exp.
+// Returns e raised to the power of the given number.
+
+// Exp returns the function math.exp.
+// Returns e raised to the power of the given number.
 func Exp() (string, lang.Function) {
 	name := "exp"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -278,6 +345,11 @@ func Exp() (string, lang.Function) {
 	return name, fn
 }
 
+// Exp2 returns the function math.exp2.
+// Returns 2 raised to the power of the given number.
+
+// Exp2 returns the function math.exp2.
+// Returns 2 raised to the power of the given number.
 func Exp2() (string, lang.Function) {
 	name := "exp2"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -293,6 +365,11 @@ func Exp2() (string, lang.Function) {
 	return name, fn
 }
 
+// Log returns the function math.log.
+// Returns the natural logarithm (base e) of a number.
+
+// Log returns the function math.log.
+// Returns the natural logarithm (base e) of a number.
 func Log() (string, lang.Function) {
 	name := "log"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -311,6 +388,11 @@ func Log() (string, lang.Function) {
 	return name, fn
 }
 
+// Log10 returns the function math.log10.
+// Returns the base-10 logarithm of a number.
+
+// Log10 returns the function math.log10.
+// Returns the base-10 logarithm of a number.
 func Log10() (string, lang.Function) {
 	name := "log10"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -329,6 +411,11 @@ func Log10() (string, lang.Function) {
 	return name, fn
 }
 
+// Log2 returns the function math.log2.
+// Returns the base-2 logarithm of a number.
+
+// Log2 returns the function math.log2.
+// Returns the base-2 logarithm of a number.
 func Log2() (string, lang.Function) {
 	name := "log2"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -347,6 +434,11 @@ func Log2() (string, lang.Function) {
 	return name, fn
 }
 
+// Sin returns the function math.sin.
+// Returns the sine of an angle in radians.
+
+// Sin returns the function math.sin.
+// Returns the sine of an angle in radians.
 func Sin() (string, lang.Function) {
 	name := "sin"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -362,6 +454,11 @@ func Sin() (string, lang.Function) {
 	return name, fn
 }
 
+// Cos returns the function math.cos.
+// Returns the cosine of an angle in radians.
+
+// Cos returns the function math.cos.
+// Returns the cosine of an angle in radians.
 func Cos() (string, lang.Function) {
 	name := "cos"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -377,6 +474,11 @@ func Cos() (string, lang.Function) {
 	return name, fn
 }
 
+// Tan returns the function math.tan.
+// Returns the tangent of an angle in radians.
+
+// Tan returns the function math.tan.
+// Returns the tangent of an angle in radians.
 func Tan() (string, lang.Function) {
 	name := "tan"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -392,6 +494,11 @@ func Tan() (string, lang.Function) {
 	return name, fn
 }
 
+// Asin returns the function math.asin.
+// Returns the arcsine of a value in radians.
+
+// Asin returns the function math.asin.
+// Returns the arcsine of a value in radians.
 func Asin() (string, lang.Function) {
 	name := "asin"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -410,6 +517,11 @@ func Asin() (string, lang.Function) {
 	return name, fn
 }
 
+// Acos returns the function math.acos.
+// Returns the arccosine of a value in radians.
+
+// Acos returns the function math.acos.
+// Returns the arccosine of a value in radians.
 func Acos() (string, lang.Function) {
 	name := "acos"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -428,6 +540,11 @@ func Acos() (string, lang.Function) {
 	return name, fn
 }
 
+// Atan returns the function math.atan.
+// Returns the arctangent of a value in radians.
+
+// Atan returns the function math.atan.
+// Returns the arctangent of a value in radians.
 func Atan() (string, lang.Function) {
 	name := "atan"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -443,6 +560,11 @@ func Atan() (string, lang.Function) {
 	return name, fn
 }
 
+// Atan2 returns the function math.atan2.
+// Returns the angle from the X-axis to a point (x,y) in radians.
+
+// Atan2 returns the function math.atan2.
+// Returns the angle from the X-axis to a point (x,y) in radians.
 func Atan2() (string, lang.Function) {
 	name := "atan2"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -462,6 +584,11 @@ func Atan2() (string, lang.Function) {
 	return name, fn
 }
 
+// Sinh returns the function math.sinh.
+// Returns the hyperbolic sine of a number.
+
+// Sinh returns the function math.sinh.
+// Returns the hyperbolic sine of a number.
 func Sinh() (string, lang.Function) {
 	name := "sinh"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -477,6 +604,11 @@ func Sinh() (string, lang.Function) {
 	return name, fn
 }
 
+// Cosh returns the function math.cosh.
+// Returns the hyperbolic cosine of a number.
+
+// Cosh returns the function math.cosh.
+// Returns the hyperbolic cosine of a number.
 func Cosh() (string, lang.Function) {
 	name := "cosh"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -492,6 +624,11 @@ func Cosh() (string, lang.Function) {
 	return name, fn
 }
 
+// Tanh returns the function math.tanh.
+// Returns the hyperbolic tangent of a number.
+
+// Tanh returns the function math.tanh.
+// Returns the hyperbolic tangent of a number.
 func Tanh() (string, lang.Function) {
 	name := "tanh"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -507,6 +644,11 @@ func Tanh() (string, lang.Function) {
 	return name, fn
 }
 
+// Radians returns the function math.radians.
+// Converts degrees to radians.
+
+// Radians returns the function math.radians.
+// Converts degrees to radians.
 func Radians() (string, lang.Function) {
 	name := "radians"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -522,6 +664,11 @@ func Radians() (string, lang.Function) {
 	return name, fn
 }
 
+// Degrees returns the function math.degrees.
+// Converts radians to degrees.
+
+// Degrees returns the function math.degrees.
+// Converts radians to degrees.
 func Degrees() (string, lang.Function) {
 	name := "degrees"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -537,6 +684,11 @@ func Degrees() (string, lang.Function) {
 	return name, fn
 }
 
+// Sum returns the function math.sum.
+// Calculates the sum of numbers or arrays.
+
+// Sum returns the function math.sum.
+// Calculates the sum of numbers or arrays.
 func Sum() (string, lang.Function) {
 	name := "sum"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -563,6 +715,11 @@ func Sum() (string, lang.Function) {
 	return name, fn
 }
 
+// Mean returns the function math.mean.
+// Calculates the arithmetic mean (average).
+
+// Mean returns the function math.mean.
+// Calculates the arithmetic mean (average).
 func Mean() (string, lang.Function) {
 	name := "mean"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -598,6 +755,11 @@ func Mean() (string, lang.Function) {
 	return name, fn
 }
 
+// Median returns the function math.median.
+// Calculates the median (middle value).
+
+// Median returns the function math.median.
+// Calculates the median (middle value).
 func Median() (string, lang.Function) {
 	name := "median"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -632,6 +794,11 @@ func Median() (string, lang.Function) {
 	return name, fn
 }
 
+// Mode returns the function math.mode.
+// Finds the most frequently occurring value.
+
+// Mode returns the function math.mode.
+// Finds the most frequently occurring value.
 func Mode() (string, lang.Function) {
 	name := "mode"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -669,6 +836,11 @@ func Mode() (string, lang.Function) {
 	return name, fn
 }
 
+// Variance returns the function math.variance.
+// Calculates the sample variance.
+
+// Variance returns the function math.variance.
+// Calculates the sample variance.
 func Variance() (string, lang.Function) {
 	name := "variance"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -709,6 +881,11 @@ func Variance() (string, lang.Function) {
 	return name, fn
 }
 
+// StdDev returns the function math.stddev.
+// Calculates the sample standard deviation.
+
+// StdDev returns the function math.stddev.
+// Calculates the sample standard deviation.
 func StdDev() (string, lang.Function) {
 	name := "stddev"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -723,6 +900,11 @@ func StdDev() (string, lang.Function) {
 	return name, fn
 }
 
+// Random returns the function math.random.
+// Generates random numbers.
+
+// Random returns the function math.random.
+// Generates random numbers.
 func Random() (string, lang.Function) {
 	name := "random"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -761,6 +943,11 @@ func Random() (string, lang.Function) {
 	return name, fn
 }
 
+// RandomSeed returns the function math.randomSeed.
+// Sets the random number generator seed.
+
+// RandomSeed returns the function math.randomSeed.
+// Sets the random number generator seed.
 func RandomSeed() (string, lang.Function) {
 	name := "randomSeed"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -781,6 +968,11 @@ func RandomSeed() (string, lang.Function) {
 	return name, fn
 }
 
+// RandomFloat returns the function math.randomFloat.
+// Generates random floating-point numbers.
+
+// RandomFloat returns the function math.randomFloat.
+// Generates random floating-point numbers.
 func RandomFloat() (string, lang.Function) {
 	name := "randomFloat"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -810,6 +1002,11 @@ func RandomFloat() (string, lang.Function) {
 	return name, fn
 }
 
+// IsNaN returns the function math.isNan.
+// Checks if a value is NaN (Not a Number).
+
+// IsNaN returns the function math.isNan.
+// Checks if a value is NaN (Not a Number).
 func IsNaN() (string, lang.Function) {
 	name := "isNan"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -825,6 +1022,11 @@ func IsNaN() (string, lang.Function) {
 	return name, fn
 }
 
+// IsInf returns the function math.isInf.
+// Checks if a value is infinite.
+
+// IsInf returns the function math.isInf.
+// Checks if a value is infinite.
 func IsInf() (string, lang.Function) {
 	name := "isInf"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -840,6 +1042,11 @@ func IsInf() (string, lang.Function) {
 	return name, fn
 }
 
+// IsFinite returns the function math.isFinite.
+// Checks if a value is finite (not NaN or infinite).
+
+// IsFinite returns the function math.isFinite.
+// Checks if a value is finite (not NaN or infinite).
 func IsFinite() (string, lang.Function) {
 	name := "isFinite"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -855,6 +1062,11 @@ func IsFinite() (string, lang.Function) {
 	return name, fn
 }
 
+// GCD returns the function math.gcd.
+// Calculates the Greatest Common Divisor.
+
+// GCD returns the function math.gcd.
+// Calculates the Greatest Common Divisor.
 func GCD() (string, lang.Function) {
 	name := "gcd"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -879,6 +1091,11 @@ func GCD() (string, lang.Function) {
 	return name, fn
 }
 
+// LCM returns the function math.lcm.
+// Calculates the Least Common Multiple.
+
+// LCM returns the function math.lcm.
+// Calculates the Least Common Multiple.
 func LCM() (string, lang.Function) {
 	name := "lcm"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -903,6 +1120,11 @@ func LCM() (string, lang.Function) {
 	return name, fn
 }
 
+// Factorial returns the function math.factorial.
+// Calculates the factorial of a number.
+
+// Factorial returns the function math.factorial.
+// Calculates the factorial of a number.
 func Factorial() (string, lang.Function) {
 	name := "factorial"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -929,6 +1151,11 @@ func Factorial() (string, lang.Function) {
 	return name, fn
 }
 
+// Pi returns the function math.pi.
+// Returns the value of π (pi).
+
+// Pi returns the function math.pi.
+// Returns the value of π (pi).
 func Pi() (string, lang.Function) {
 	name := "pi"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -940,6 +1167,11 @@ func Pi() (string, lang.Function) {
 	return name, fn
 }
 
+// E returns the function math.e.
+// Returns the value of e (Euler's number).
+
+// E returns the function math.e.
+// Returns the value of e (Euler's number).
 func E() (string, lang.Function) {
 	name := "e"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -951,6 +1183,11 @@ func E() (string, lang.Function) {
 	return name, fn
 }
 
+// Phi returns the function math.phi.
+// Returns the value of φ (golden ratio).
+
+// Phi returns the function math.phi.
+// Returns the value of φ (golden ratio).
 func Phi() (string, lang.Function) {
 	name := "phi"
 	fn := func(args []lang.Value) (lang.Value, error) {
@@ -962,6 +1199,7 @@ func Phi() (string, lang.Function) {
 	return name, fn
 }
 
+// gcd returns the greatest common divisor.
 func gcd(a, b int) int {
 	for b != 0 {
 		a, b = b, a%b
@@ -969,6 +1207,7 @@ func gcd(a, b int) int {
 	return a
 }
 
+// lcm returns the least common multiple.
 func lcm(a, b int) int {
 	if a == 0 || b == 0 {
 		return 0
@@ -976,6 +1215,7 @@ func lcm(a, b int) int {
 	return a * b / gcd(a, b)
 }
 
+// mathFunctions lists the functions of this library.
 var mathFunctions = []func() (string, lang.Function){
 	Abs,
 	Sign,
@@ -1026,6 +1266,7 @@ var mathFunctions = []func() (string, lang.Function){
 	Phi,
 }
 
+// Export returns the functions of this library by their names.
 func Export() map[string]lang.Function {
 	out := make(map[string]lang.Function)
 	for _, value := range mathFunctions {

@@ -13,10 +13,13 @@ These changes can alter the result of existing expressions.
 - `<`, `<=`, `>` and `>=` return an error for values without an order, such as `null < 5`. They were compared as 0 before. Two texts that are not numbers are compared by their characters.
 - `http.ip` returns the address of the connection without the port. It no longer uses `X-Forwarded-For` and `X-Real-IP`, which every client can set.
 - `http.queryParam` returns a text, as documented, and not a list.
+- `http.cookie` returns the value of the cookie as text, as documented, and not a map. `http.cookies` still returns all attributes.
+- The escapes `\'`, `\"`, `\\`, `\n`, `\r` and `\t` in texts are replaced. Other backslashes stay as they are, so `'\d+'` has the same meaning as before.
 - `http.routeValues` also understands the patterns of `net/http`, such as `/users/{id}`, and only returns parameters.
 
 ### Added
 
+- The libraries `math` and `type` are part of `Exports` and `WithBuiltInLibrary`.
 - Ranges: `list[1:3]`, `list[1:]`, `list[:3]`, and negative positions.
 - `map[?]` returns all values of a map.
 - `http.forwardedFor`.

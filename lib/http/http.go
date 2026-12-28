@@ -644,31 +644,25 @@ func cookiesFn() (string, lang.Function) {
 }
 
 // cookieFn returns the function http.cookie.
-// Retrieves a specific cookie value.
-
-// cookieFn returns the function http.cookie.
-// Retrieves a specific cookie value.
+// Retrieves the value of a cookie as text, or null if it does not exist.
 func cookieFn() (string, lang.Function) {
 	name := "cookie"
-	_, Cookies := cookiesFn()
 	fn := func(args []lang.Value) (lang.Value, error) {
 		if len(args) != 2 {
 			return nil, lib.ArgumentError(name, 2)
 		}
-		cookies, err := Cookies(args[:1])
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", name, err)
+		protocol, ok := args[0].(HttpProtocol)
+		if !ok {
+			return nil, lib.ArgumenErrorType(name, 0, "HttpProtocol", args[0])
 		}
 		cookieName, err := lib.ToString(args[1])
 		if err != nil {
 			return nil, fmt.Errorf("%s: cookie name %w", name, err)
 		}
 
-		if cookies, ok := cookies.(lang.ListValue); ok {
-			for _, item := range cookies {
-				if item, ok := item.(lang.MapValue); ok && item["name"] == cookieName {
-					return item, nil
-				}
+		for _, cookie := range protocol.Cookies() {
+			if cookie.Name == string(cookieName) {
+				return lang.StringValue(cookie.Value), nil
 			}
 		}
 		return nil, nil

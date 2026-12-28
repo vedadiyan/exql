@@ -25,8 +25,10 @@ import (
 	"github.com/vedadiyan/exql/lib/json"
 	"github.com/vedadiyan/exql/lib/list"
 	maps "github.com/vedadiyan/exql/lib/map"
+	"github.com/vedadiyan/exql/lib/math"
 	str "github.com/vedadiyan/exql/lib/string"
 	"github.com/vedadiyan/exql/lib/time"
+	types "github.com/vedadiyan/exql/lib/type"
 	"github.com/vedadiyan/exql/lib/url"
 	"github.com/vedadiyan/exql/lib/util"
 )
@@ -101,8 +103,10 @@ func Exports() map[string]lang.Value {
 		"json":   NewDefaultContext(WithFunctions(json.Export())),
 		"list":   NewDefaultContext(WithFunctions(list.Export())),
 		"map":    NewDefaultContext(WithFunctions(maps.Export())),
+		"math":   NewDefaultContext(WithFunctions(math.Export())),
 		"string": NewDefaultContext(WithFunctions(str.Export())),
 		"time":   NewDefaultContext(WithFunctions(time.Export())),
+		"type":   NewDefaultContext(WithFunctions(types.Export())),
 		"url":    NewDefaultContext(WithFunctions(url.Export())),
 		"util":   NewDefaultContext(WithFunctions(util.Export())),
 	}

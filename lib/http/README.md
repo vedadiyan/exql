@@ -130,8 +130,8 @@ Retrieves the port number from the request.
 ### `cookies(context)`
 Retrieves all cookies from the request.
 - **Parameters:** `context` (map) - The HTTP request context
-- **Returns:** Map of cookie name-value pairs
-- **Example:** `cookies(ctx)` → `{"session_id": "abc123", "theme": "dark"}`
+- **Returns:** List of maps, one for each cookie, with `name`, `value`, `domain`, `path`, `expires` and the other attributes
+- **Example:** `cookies(ctx)[0].name` → `"session_id"`
 
 ### `cookie(context, cookieName)`
 Retrieves a specific cookie value.

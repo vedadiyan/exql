@@ -18,6 +18,7 @@ package lang
 import (
 	"fmt"
 	"strconv"
+	"strings"
 )
 
 // tokenInvalid is a token that the grammar does not know.
@@ -171,38 +172,62 @@ func (l *yyLex) invalid(message string) int {
 
 // readSingleQuotedString reads a text in single quotes.
 func (l *yyLex) readSingleQuotedString(lval *yySymType) (int, int) {
-	start := l.pos + 1 // Skip opening quote
-	pos := start
-	for pos < len(l.input) && l.input[pos] != '\'' {
-		if l.input[pos] == '\\' {
-			pos++
-		}
-		pos++
-	}
-	if pos < len(l.input) {
-		pos++ // Skip closing quote
-		lval.str = l.input[start : pos-1]
-		return STRING, pos
-	}
-	return 0, l.pos // Error - unclosed string
+	return l.readQuoted(lval, '\'', STRING)
 }
 
 // readDoubleQuotedString reads a text in double quotes.
 func (l *yyLex) readDoubleQuotedString(lval *yySymType) (int, int) {
+	return l.readQuoted(lval, '"', DSTRING)
+}
+
+// readQuoted reads a text up to the closing quote.
+func (l *yyLex) readQuoted(lval *yySymType, quote byte, token int) (int, int) {
 	start := l.pos + 1 // Skip opening quote
 	pos := start
-	for pos < len(l.input) && l.input[pos] != '"' {
+	escaped := false
+	for pos < len(l.input) && l.input[pos] != quote {
 		if l.input[pos] == '\\' {
+			escaped = true
 			pos++
 		}
 		pos++
 	}
-	if pos < len(l.input) {
-		pos++ // Skip closing quote
-		lval.str = l.input[start : pos-1]
-		return DSTRING, pos
+	if pos >= len(l.input) {
+		return 0, l.pos // Error - unclosed string
 	}
-	return 0, l.pos // Error - unclosed string
+	lval.str = l.input[start:pos]
+	if escaped {
+		lval.str = unescape(lval.str)
+	}
+	return token, pos + 1
+}
+
+// unescape replaces the escapes \', \", \\, \n, \r and \t. Others are kept, so that a
+// regular expression such as '\d+' does not need two backslashes.
+func unescape(text string) string {
+	out := new(strings.Builder)
+	out.Grow(len(text))
+	for i := 0; i < len(text); i++ {
+		if text[i] != '\\' || i+1 == len(text) {
+			out.WriteByte(text[i])
+			continue
+		}
+		i++
+		switch text[i] {
+		case '\'', '"', '\\':
+			out.WriteByte(text[i])
+		case 'n':
+			out.WriteByte('\n')
+		case 'r':
+			out.WriteByte('\r')
+		case 't':
+			out.WriteByte('\t')
+		default:
+			out.WriteByte('\\')
+			out.WriteByte(text[i])
+		}
+	}
+	return out.String()
 }
 
 // readNumber reads a number.

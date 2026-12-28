@@ -21,15 +21,11 @@ import (
 	"testing"
 
 	"github.com/vedadiyan/exql/lang"
-	"github.com/vedadiyan/exql/lib/math"
-	types "github.com/vedadiyan/exql/lib/type"
 )
 
 // Every function has to return an error for arguments that it cannot use.
 func TestLibrariesDoNotPanic(t *testing.T) {
 	libraries := Exports()
-	libraries["math"] = NewDefaultContext(WithFunctions(math.Export()))
-	libraries["type"] = NewDefaultContext(WithFunctions(types.Export()))
 	list := func() lang.Value { return lang.ListValue{lang.NumberValue(1), lang.StringValue("a"), nil} }
 	values := []func() lang.Value{
 		func() lang.Value { return nil },

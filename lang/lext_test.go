@@ -132,8 +132,8 @@ func TestStringTokens(t *testing.T) {
 		{"empty single quoted", "''", STRING, ""},
 		{"empty double quoted", `""`, DSTRING, ""},
 		{"string with spaces", "'hello world'", STRING, "hello world"},
-		{"string with escape", `'hello\'s'`, STRING, "hello\\'s"},
-		{"double string with escape", `"say \"hello\""`, DSTRING, `say \"hello\"`},
+		{"string with escape", `'hello\'s'`, STRING, "hello's"},
+		{"double string with escape", `"say \"hello\""`, DSTRING, `say "hello"`},
 	}
 
 	for _, tt := range tests {
@@ -336,7 +336,7 @@ func TestReadSingleQuotedString(t *testing.T) {
 		{"empty string", "''", 0, 2, "", STRING},
 		{"string with space", "'hello world'", 0, 13, "hello world", STRING},
 		{"unclosed string", "'hello", 0, 0, "", 0},
-		{"escaped quote", "'don\\'t'", 0, 8, "don\\'t", STRING},
+		{"escaped quote", "'don\\'t'", 0, 8, "don't", STRING},
 	}
 
 	for _, tt := range tests {

@@ -60,6 +60,8 @@ func main() {
 3.14        // Floating point
 'hello'     // Single-quoted strings
 "world"     // Double-quoted strings
+'it\'s'     // Escapes: \' \" \\ \n \r \t
+'\d+'       // Other backslashes stay, so regular expressions need no second one
 true        // Boolean true
 false       // Boolean false
 [1, 2, 3]   // Lists
@@ -152,6 +154,8 @@ EXQL comes with comprehensive built-in libraries:
 - **json** - JSON parsing and manipulation
 - **list** - List/array operations
 - **map** - Map/object operations
+- **math** - Mathematical functions
+- **type** - Checks of types and values
 - **url** - URL parsing and manipulation
 - **http** - HTTP utilities
 - **crypt** - Cryptographic functions

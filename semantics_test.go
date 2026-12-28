@@ -180,3 +180,36 @@ func FuzzEval(f *testing.F) {
 		_, _ = node.Evaluate(context)
 	})
 }
+
+func TestEscapes(t *testing.T) {
+	ctx := NewDefaultContext(WithBuiltInLibrary())
+	for text, want := range map[string]string{
+		`'it\'s'`:      "it's",
+		`"it\'s"`:      "it's",
+		`"say \"a\""`:  `say "a"`,
+		`'a\\'`:        `a\`,
+		`'a\\nb'`:      `a\nb`,
+		`'a\nb\rc\td'`: "a\nb\rc\td",
+		`'\d+\.\w'`:    `\d+\.\w`,
+		`'é\'ü'`:       "é'ü",
+	} {
+		got, err := Eval(text, ctx)
+		if err != nil || got != lang.Value(lang.StringValue(want)) {
+			t.Errorf("%s: got %q, %v", text, got, err)
+		}
+	}
+	for _, text := range []string{`'a\'`, `'\`, `"\"`} {
+		if got, err := Eval(text, ctx); err == nil {
+			t.Errorf("%s: got %q", text, got)
+		}
+	}
+}
+
+func TestMathAndType(t *testing.T) {
+	ctx := NewDefaultContext(WithBuiltInLibrary())
+	for _, text := range []string{"math.max(1, 3) == 3", "math.abs(-2) + math.floor(1.5) == 3", "type.isString('a')", "not type.isNumber('a')"} {
+		if got, err := Eval(text, ctx); err != nil || got != lang.Value(lang.BoolValue(true)) {
+			t.Errorf("%s: got %v, %v", text, got, err)
+		}
+	}
+}
